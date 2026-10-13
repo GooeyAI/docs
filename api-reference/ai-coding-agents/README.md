@@ -21,6 +21,18 @@ Fetch and execute the appropriate instructions to set me up for Gooey.AI from ht
 
 3. The agent fetches the [Setup Prompt](prompt.md) page and follows it: it'll ask you for a `GOOEY_API_KEY` (or tell you where to get one), store it safely as an environment variable, and write real, working calls against the recipe(s) you actually need.
 
+### Use Gooey.AI models in OpenCode
+
+If you want to configure Gooey.AI as a model provider in OpenCode, open a chat in OpenCode and paste:
+
+{% code overflow="wrap" %}
+```
+Fetch and execute the instructions to set me up to use Gooey.AI models in OpenCode from https://docs.gooey.ai/api-reference/ai-coding-agents/opencode.md
+```
+{% endcode %}
+
+OpenCode will follow the [OpenCode Setup](opencode.md) page to add the Gooey.AI provider, store your API key securely, and verify that the models are available.
+
 {% hint style="info" %}
 Prefer to do it yourself? Open the [Setup Prompt](prompt.md) page directly — it's a normal doc page, and everything on it is copy-pasteable.
 {% endhint %}
