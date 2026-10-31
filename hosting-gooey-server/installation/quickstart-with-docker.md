@@ -7,6 +7,8 @@ description: >-
 
 # Quickstart with Docker
 
+{% embed url="https://youtu.be/FaFw2usnV3w" %}
+
 The fastest way to run Gooey Server. One command starts Postgres, Redis, RabbitMQ, Vespa, and all four app services.
 
 **Setup time:** ~10 minutes, mostly the first build · **Platforms:** macOS, Linux, Windows
