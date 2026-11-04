@@ -428,7 +428,8 @@ function buildSidebar() {
     return {
       label: n.label,
       collapsed: true,
-      items: [{ label: 'Overview', slug }, ...n.children.map(toItem)],
+      // data-overview marks the group's own page; the sidebar renders it as the group title link
+      items: [{ label: n.label, slug, attrs: { 'data-overview': 'true' } }, ...n.children.map(toItem)],
     };
   };
   const toTop = (x) => (x.items ? { label: x.label, items: x.items.map(toItem) } : toItem(x));

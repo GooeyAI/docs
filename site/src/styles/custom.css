@@ -61,44 +61,10 @@ site-search kbd {
   border-radius: 0.4rem;
 }
 
-/* ---------- sidebars: flat, no divider lines ---------- */
+/* ---------- sidebars: flat, no divider lines (items live in Sidebar.astro) ---------- */
 .sidebar-pane,
 .right-sidebar {
   border-inline: 0 !important;
-}
-.sidebar-content a {
-  border-radius: 0.6rem;
-  font-size: 1rem;
-}
-.sidebar-content a[aria-current='page'],
-.sidebar-content a[aria-current='page']:hover {
-  background: var(--gb-accent-tint);
-  color: var(--gb-accent);
-  font-weight: 500;
-}
-/* items: regular weight, grey */
-.sidebar-content .large {
-  font-size: 1rem;
-  font-weight: 400;
-  color: var(--sl-color-gray-2);
-}
-/* only the section headings are small, uppercase, bold */
-.sidebar-content ul.top-level > li > details > summary .large {
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: #181818;
-}
-.sidebar-content ul.top-level > li > details > summary .caret {
-  display: none;
-}
-/* no guide line beside nested items */
-.sidebar-content :is(ul, li, details) {
-  border-inline-start: 0 !important;
-}
-.sidebar-content ul ul {
-  margin-inline-start: 0.5rem;
 }
 
 /* no rule between the page title and the content */
@@ -107,6 +73,10 @@ site-search kbd {
 }
 
 /* ---------- on this page ---------- */
+.right-sidebar a {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
 /* docs.gooey.ai starts the outline at the first heading (no "Overview") */
 starlight-toc > nav > ul > li:first-child > a,
 mobile-starlight-toc > nav > ul > li:first-child > a {

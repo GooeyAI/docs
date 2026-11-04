@@ -1,0 +1,17 @@
+---
+// docs.gooey.ai style sidebar: uppercase section headings, 14px items, and
+// group titles that are links to the group's own page (no "Overview" row).
+import MobileMenuFooter from 'virtual:starlight/components/MobileMenuFooter';
+import SidebarPersister from '@astrojs/starlight/components/SidebarPersister.astro';
+import GbSidebarList from './GbSidebarList.astro';
+
+const { sidebar } = Astro.locals.starlightRoute;
+---
+
+<SidebarPersister>
+  <GbSidebarList entries={sidebar} level={0} />
+</SidebarPersister>
+
+<div class="md:sl-hidden">
+  <MobileMenuFooter />
+</div>
