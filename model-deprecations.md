@@ -28,16 +28,9 @@ This page tracks model deprecations across Large Language Models (LLM), Video, S
 | Gemini 3 Flash                     | 💬 LLM   | Gemini 3.8 Flash (google/gemini-3.8-flash)                                         |
 | GPT-5.4                            | 💬 LLM   | No automatic replacement — please pick another supported model                     |
 | GPT 5.2 Thinking                   | 💬 LLM   | No automatic replacement — please pick another supported model                     |
-| Claude 4.6 Sonnet                  | 💬 LLM   | Claude Sonnet 5 (claude-sonnet-5)                                                  |
 | Mistral Medium 3.1                 | 💬 LLM   | Mistral Medium 3.5 (mistral-medium-3-5)                                            |
-| Gemini 3.5 Flash                   | 💬 LLM   | Gemini 3.6 Flash (google/gemini-3.6-flash)                                         |
 | Kimi K2.6                          | 💬 LLM   | Kimi K3 (accounts/fireworks/routers/kimi-k3-fast)                                  |
-| Claude Fable 5                     | 💬 LLM   | Claude Fable 5.1 (claude-fable-5-1)                                                |
-| Gemini 3.6 Flash                   | 💬 LLM   | Gemini 3.8 Flash (google/gemini-3.8-flash)                                         |
-| Gemini 3.7 Flash                   | 💬 LLM   | Gemini 3.8 Flash (google/gemini-3.8-flash)                                         |
 | Qwen 3.7 Max                       | 💬 LLM   | Qwen3.8 Max (qwen3.8-max)                                                          |
-| Muse Spark 1.2                     | 💬 LLM   | Muse Spark 1.3 (muse-spark-1.3)                                                    |
-| MiniMax H3 Max Reference To Video  | 🎥 Video | No automatic replacement — please pick another supported model                     |
 
 ### August 2026
 
@@ -46,7 +39,6 @@ This page tracks model deprecations across Large Language Models (LLM), Video, S
 | DeepSeek V4 Pro                  | 💬 LLM   | DeepSeek V4 (accounts/fireworks/models/deepseek-v4-pro-0813)   |
 | GLM 5.2                          | 💬 LLM   | GLM-5.3 (glm-5.3)                                              |
 | Qwen3-VL 235B Instruct           | 💬 LLM   | No automatic replacement — please pick another supported model |
-| Qwen3.7 Plus • in 🇩🇪           | 💬 LLM   | No automatic replacement — please pick another supported model |
 | Minimax Hailuo 02 Image To Video | 🎥 Video | No automatic replacement — please pick another supported model |
 
 ### July 2026
