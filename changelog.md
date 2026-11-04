@@ -4,9 +4,119 @@ icon: clock-rotate-left
 
 # Changelog
 
-All notable changes to this project will be documented in this file. It keeps track of changes to the GooeyAI repository - [gooey-server](https://github.com/gooeyAI/gooey-server) and other changes to the [Documentation](https://docs.gooey.ai/) and the [Gooey.AI](https://gooey.ai/) website.&#x20;
+All notable changes to this project will be documented in this file. It keeps track of changes to the GooeyAI repository - [gooey-server](https://github.com/gooeyAI/gooey-server) and other changes to the [Documentation](https://docs.gooey.ai/) and the [Gooey.AI](https://gooey.ai/) website.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## 29-October-2026
+
+**Added**
+
+* [Add Intron Sahara v2.5 text-to-speech provider](https://github.com/GooeyAI/gooey-server/commit/dcb50715196fb555ba6c30f6b4b9ce2ba16ea255)
+* [Add Mansa Transcribe (African Languages Lab) as an ASR model](https://github.com/GooeyAI/gooey-server/commit/650e2967bb49b6c6e1cafb644786056bfd7f4daa)
+
+**Fixed**
+
+* [One muted grey and one title separator across design-system pages](https://github.com/GooeyAI/gooey-server/commit/2466f14997b6caf626c977e0b7340ed73ea80c40)
+* [Consistent setting subtext and heading outline on v2 recipe pages](https://github.com/GooeyAI/gooey-server/commit/6ea61a3d0ab0668f71db4c24d6af495de26ac2f3)
+* [Retry Mansa Transcribe POST with aifail.retry\_if](https://github.com/GooeyAI/gooey-server/commit/de6d92d27198319da7ee60ee8679d791b2ba822d)
+* [Redirect with a flashed error on alias sign-in, not a direct render](https://github.com/GooeyAI/gooey-server/commit/760e06c3fd6a4c485e779c75cde31b88cbe93946)
+* [Refuse sign-in with a Gmail alias of an inbox that has an account](https://github.com/GooeyAI/gooey-server/commit/9f2280b879dcc9904c61d70427a53ea89ccfb822)
+* [Match invites by canonical email](https://github.com/GooeyAI/gooey-server/commit/a551f10affb114bc5abbc3a2c83ecdc583655bba)
+* [Treat Gmail dot/plus/Googlemail aliases as the same user](https://github.com/GooeyAI/gooey-server/commit/2783947c55818a35627f20e60898828f39680c06)
+
+## 27-October-2026
+
+**Fixed**
+
+* [Bump certifi to 2026.10.19 for eMudhra/emSign CA incident](https://github.com/GooeyAI/gooey-server/commit/e5562b8435438d50cbc700a8aaabf56f24ca44d8)
+
+## 26-October-2026
+
+**Added**
+
+* [Start the Model API with a random master key](https://github.com/GooeyAI/gooey-server/commit/090e52f1fea258ea0249460b90b9b0c3e0dde037)
+* [Bill Model API calls in Gooey credits](https://github.com/GooeyAI/gooey-server/commit/497b5b75505b5987fe4434f9b81f73c8b254612a)
+* [Add mint dark-mode favicon](https://github.com/GooeyAI/gooey-server/commit/c79d617890cb5e2e2138a44cc14a874ba31d8228)
+
+## 22-October-2026
+
+**Added**
+
+* [Add Gemini TTS provider](https://github.com/GooeyAI/gooey-server/commit/5260dab52f07c7371a6cb4830b725372a11fd25d)
+
+**Fixed**
+
+* [Stop the standalone Ask Gooey page scrolling past the widget on iOS](https://github.com/GooeyAI/gooey-server/commit/2f849115044dabb700e61de8f677e770bba4a2ea)
+
+## 21-October-2026
+
+**Fixed**
+
+* [Recognize Gemini model IDs without creator metadata](https://github.com/GooeyAI/gooey-server/commit/e2bc11ba9d1b04ac8c0a60750d9e7d7358388ad6)
+* [Preserve Google tool signatures for featured models](https://github.com/GooeyAI/gooey-server/commit/32755f7a96f21aefac7e5278354f3914015881c0)
+* [Preserve literal Unicode escapes in saved run JSON](https://github.com/GooeyAI/gooey-server/commit/de2315e47d770c4d238796b623e6a1631b0ee696)
+* [Allow starting from the private default Builder template](https://github.com/GooeyAI/gooey-server/commit/6852568a77aa26e50ac740a8365378719ad84d8c)
+* [Open the top bar's dialogs from the Usage tab](https://github.com/GooeyAI/gooey-server/commit/cda3d229575e774994fbca6caf78ffa88e4d1e79)
+
+## 19-October-2026
+
+**Added**
+
+* [Add caching support for LLM prompt pricing](https://github.com/GooeyAI/gooey-server/commit/183a7bb940f8820a0098be295620d3ab5ee8307c)
+
+**Fixed**
+
+* [Use the Ask Gooey marketing copy for the /new page meta tags](https://github.com/GooeyAI/gooey-server/commit/8622028368a95a2e71cf98724a0e2eeccfe99eb8)
+
+## 13-October-2026
+
+**Fixed**
+
+* [Preserve WhatsApp feedback message IDs and menu labels](https://github.com/GooeyAI/gooey-server/commit/d81d29b9756909e1a5b2d44c585ab45b321d542d)
+* [Give the /new page its own meta title and description](https://github.com/GooeyAI/gooey-server/commit/f0ab018b38471485d9934dce1ace6c6821cddfa1)
+
+## 12-October-2026
+
+**Added**
+
+* [Send WhatsApp options as a list menu](https://github.com/GooeyAI/gooey-server/commit/9ff9f938062fe1f782cb01367f3d2c1ae0059206)
+
+## 09-October-2026
+
+**Added**
+
+* [Add AskGooeyFixButton component for user error handling](https://github.com/GooeyAI/gooey-server/commit/5920575b5be6a6c79dde7877c2bfd246a2c6bcce)
+
+**Fixed**
+
+* [Fork shared Ask Gooey conversations for non-owners](https://github.com/GooeyAI/gooey-server/commit/15007302a59f76064d80c4dea78fe79254b43ad2)
+
+## 08-October-2026
+
+**Fixed**
+
+* [One look for setting titles, and quieter settings copy](https://github.com/GooeyAI/gooey-server/commit/ceb16a157a819ebf6c13d3edb2283830b00143ef)
+* [Preserve hash on server redirect / run](https://github.com/GooeyAI/gooey-server/commit/8970c6173e4d252b0b4363c5637f0eac50d3d956)
+
+## 07-October-2026
+
+**Fixed**
+
+* [Show tooltips after 400ms instead of 1.2s](https://github.com/GooeyAI/gooey-server/commit/d479d09dc64084c94de445d6416ddc256f2ca85a)
+
+## 06-October-2026
+
+**Fixed**
+
+* [Honor LiveKit model redirects and gateway configuration](https://github.com/GooeyAI/gooey-server/commit/6e604ce8b424d457ddf87a58e5c230029ebff195)
+
+## 05-October-2026
+
+**Fixed**
+
+* [Use HTTP for LiveKit Responses calls](https://github.com/GooeyAI/gooey-server/commit/c6038940d595469b22cfcc159ef66f401641cd4a)
+* [Pass function schemas to LiveKit tools](https://github.com/GooeyAI/gooey-server/commit/8066cc7553d9f416e4157fe67fa2e9dc4a7dd8a9)
 
 ## 29-September-2026
 
@@ -127,8 +237,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 **Fixed**
 
-* [Keep translated raw_tts_text when it matches output_text](https://github.com/GooeyAI/gooey-server/commit/f209b656074d40a02e29ff5703858a2d72c52ba9)
-* [Clear stale raw_tts_text between streamed chunks](https://github.com/GooeyAI/gooey-server/commit/d13a18cb7a001fdb7d9a92d472ddb3be9b256380)
+* [Keep translated raw\_tts\_text when it matches output\_text](https://github.com/GooeyAI/gooey-server/commit/f209b656074d40a02e29ff5703858a2d72c52ba9)
+* [Clear stale raw\_tts\_text between streamed chunks](https://github.com/GooeyAI/gooey-server/commit/d13a18cb7a001fdb7d9a92d472ddb3be9b256380)
 * [Letter spacings](https://github.com/GooeyAI/gooey-server/commit/ea4e4aab66d0046ac4012c283620b81cc0c9a3b3)
 * [Open About's meta cards in the split, not the editor alone](https://github.com/GooeyAI/gooey-server/commit/1419beed760978bcf6bca179dcd62f43fb8326df)
 * [Let a picked view outrank the run reveal, so Usage to Edit lands on Edit](https://github.com/GooeyAI/gooey-server/commit/7394df8fa4b3e5096b9c2da56aeddc45ef2949f3)
@@ -157,7 +267,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 * [Flag workflow dialog icon](https://github.com/GooeyAI/gooey-server/commit/300eca762220992b618bfa66cc37f5918f6e8e78)
 * [Stop the Debug pane demanding a workspace, which 500'd every public page](https://github.com/GooeyAI/gooey-server/commit/4d8b513cb287c9e3dbddac4fc6cf4c2e49d2b2cf)
 * [Give the Builder's panel one key, from one place](https://github.com/GooeyAI/gooey-server/commit/15bb7bd4bde8a71c329710b662e314cc5c6ff842)
-* [Read the debug pane's author through current_sr_user](https://github.com/GooeyAI/gooey-server/commit/675d0322886fc91cd0a96ca38a27df67fddd31a9)
+* [Read the debug pane's author through current\_sr\_user](https://github.com/GooeyAI/gooey-server/commit/675d0322886fc91cd0a96ca38a27df67fddd31a9)
 * [Stop the Builder closing itself whenever the page it sits beside changes](https://github.com/GooeyAI/gooey-server/commit/a2c04d6cd6706b2e384a4c552849d4299918ea7d)
 * [Shrink the Debug pane's type on a phone](https://github.com/GooeyAI/gooey-server/commit/faf0f31803d14b77d2fa2748dc42e10ffb3bc444)
 * [Offer the share url wherever there is no dialog, /agent/ included](https://github.com/GooeyAI/gooey-server/commit/416162ae537fe3031605321fde4f36e2449e12ed)
@@ -274,7 +384,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 **Fixed**
 
-* [Send created_at in the assistant entry too](https://github.com/GooeyAI/gooey-server/commit/5135ede30a8b89f08d78d339d6cd1fcd034b621f)
+* [Send created\_at in the assistant entry too](https://github.com/GooeyAI/gooey-server/commit/5135ede30a8b89f08d78d339d6cd1fcd034b621f)
 * [Avoid duplicate agent knowledge controls](https://github.com/GooeyAI/gooey-server/commit/f9d2c6e264e457ce18a41d1800389019891d8afb)
 * [Scope agent pane tab styles](https://github.com/GooeyAI/gooey-server/commit/3a93428eca0261715cb4853bb3879ba20615e189)
 * [Polish new-page suggestions](https://github.com/GooeyAI/gooey-server/commit/36868bbad3b041c0320adc1774b08d6dddb97a9b)
@@ -423,6 +533,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 * [Close the mobile nav drawer on navigation](https://github.com/GooeyAI/gooey-server/commit/70a0db9e6babd1030ba78791a259ea87492a7e8f)
 * [Reduce control sizes](https://github.com/GooeyAI/gooey-server/commit/06c6f3001ec9831b11a560fe7efc15137829e56b)
+
 ## 17-August-2026
 
 **Fixed**
@@ -519,8 +630,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 * [Validate Sarvam TTS audio response](https://github.com/GooeyAI/gooey-server/commit/a095799e031c013ea18124c5281e609efce929d4)
 * [Address navigation sidebar review feedback](https://github.com/GooeyAI/gooey-server/commit/dd82a3b5fa76d9fad53c6036e4fa9da021c6f9ab)
 
-
-
 ## 03-August-2026
 
 **Added**
@@ -557,7 +666,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 * [Avoid Modal initialization for TTS language options](https://github.com/GooeyAI/gooey-server/commit/c75def3a9d9c02334b5137a5200df216a96c9087)
 
-## 24-July-2026&#x20;
+## 24-July-2026
 
 **Added**
 
@@ -567,13 +676,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 * [Check message thread ownership via first\_run/last\_run to avoid slow query](https://github.com/GooeyAI/gooey-server/commit/0f707de10c274825a7c23b27af18612baa7ba54a)
 
-## 22-July-2026&#x20;
+## 22-July-2026
 
 **Added**
 
 * [Convert MessageThread's last\_run to OneToOneField, filter by latest run in listings](https://github.com/GooeyAI/gooey-server/commit/721246766e7720aa9385b77e07ee5f41a22aa5bb)
 
-## 21-July-2026&#x20;
+## 21-July-2026
 
 **Added**
 
@@ -584,7 +693,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 * [Fix Silk duplicate key](https://github.com/GooeyAI/gooey-server/commit/9a659309268058dc9534504d57e20ea3eb10f852)
 
-## 20-July-2026&#x20;
+## 20-July-2026
 
 **Added**
 
@@ -595,13 +704,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 * [Revert "support multi-select tag filters"](https://github.com/GooeyAI/gooey-server/commit/56a729c8215df2314d683b8779a7c0c03fd0fcc7)
 * [Revert "show tag filters with text search"](https://github.com/GooeyAI/gooey-server/commit/d7581e8836a13a43ce511fd57ff79c553b0c4ac8)
 
-## 18-July-2026&#x20;
+## 18-July-2026
 
 **Added**
 
 * [Make `run_id` unique in `saved_run` model](https://github.com/GooeyAI/gooey-server/commit/973610d8afa3ddf033922d0293d5f4cc8547d087)
 
-## 17-July-2026&#x20;
+## 17-July-2026
 
 **Added**
 
@@ -612,37 +721,37 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 * [Fix spacing and pill borders](https://github.com/GooeyAI/gooey-server/commit/cada356526b7a7a562665dd45c170c2b7a82da58)
 * [Show tag filters with text search](https://github.com/GooeyAI/gooey-server/commit/dd754701e0c88c6198e0dc52e563433d9c2d2543)
 
-## 16-July-2026&#x20;
+## 16-July-2026
 
 **Added**
 
 * [Add tag filter to explore search](https://github.com/GooeyAI/gooey-server/commit/65c9cd79a29f0373dd18e5f9e78ea2cee130d188)
 
-## 14-July-2026&#x20;
+## 14-July-2026
 
 **Added**
 
 * [New /history page](https://github.com/GooeyAI/gooey-server/commit/6f542694d6f7041d54eaac436ff9832b575ded7f)
 
-## 13-July-2026&#x20;
+## 13-July-2026
 
 **Fixed**
 
 * [Refresh dynamic tools in reused Realtime sessions](https://github.com/GooeyAI/gooey-server/commit/7ba6c47ad9cac5558cdf18511d8e0cd4c6b58e58)
 
-## 09-July-2026&#x20;
+## 09-July-2026
 
 **Added**
 
 * [Replace Deno with Cloudflare Workers](https://github.com/GooeyAI/gooey-server/commit/625003c0b360f5bdf43c60d28a9cdc98ac76f659)
 
-## 07-July-2026&#x20;
+## 07-July-2026
 
 **Fixed**
 
 * [Fix analysis page showing 404 without access](https://github.com/GooeyAI/gooey-server/commit/7bbebce142536562d14d4bbc442704e933bc130b)
 
-## 01-July-2026&#x20;
+## 01-July-2026
 
 **Fixed**
 
@@ -1422,15 +1531,15 @@ _UX:_
 * Removed the signout button from the profiles page (now we have the profile dropdown) - ([commit](https://github.com/GooeyAI/gooey-server/commit/2404a1e97eb54e8669024896f661033c2c4ce7f8))
 * Use an icon with more click-space for more options in the menu
 * Fixed bug where the share button disappears from a saved run - ([commit](https://github.com/GooeyAI/gooey-server/commit/e0a9119b0ccab0ef68d63c11e53af4d1cc4f2786))
-* Support change notes for saved runs&#x20;
-* Better button placement in version history&#x20;
+* Support change notes for saved runs
+* Better button placement in version history
 
 **Added**
 
-_Workspaces \[beta]:_&#x20;
+_Workspaces \[beta]:_
 
-* Breadcrumbs in workspace>author style ([commit](https://github.com/GooeyAI/gooey-server/commit/0d93d32720033f9f8a07f417904e803824d1feaa))&#x20;
-* Better invitation email text ([commit](https://github.com/GooeyAI/gooey-server/commit/2c94b7c321aaabddf3ebb4a131dc2853eccefb32))&#x20;
+* Breadcrumbs in workspace>author style ([commit](https://github.com/GooeyAI/gooey-server/commit/0d93d32720033f9f8a07f417904e803824d1feaa))
+* Better invitation email text ([commit](https://github.com/GooeyAI/gooey-server/commit/2c94b7c321aaabddf3ebb4a131dc2853eccefb32))
 * Better text labels for account pages ([commit](https://github.com/GooeyAI/gooey-server/commit/40c02993e8289880643293da8b16964109083aa1))
 * Show workspace selector in "Save" dialog ([commit](https://github.com/GooeyAI/gooey-server/commit/557184bd6e1fce0d7e3583e6fd9bfe8bdce75e55))
 * Added URL fragments to the reference links for improved redirection to specific sections on cited webpages [#502](https://github.com/GooeyAI/gooey-server/pull/502)
@@ -1472,7 +1581,7 @@ _Workspaces \[beta]:_&#x20;
 * [Updated GPT-4o to `gpt-4o-2024-08-06` with support for **16,384 output tokens**](https://github.com/GooeyAI/gooey-server/commit/8274b3d4513ce4fcc63a125f386fd582d24b029c)
 * Added support for [Gemini 1.5 Flash](https://deepmind.google/technologies/gemini/flash/) and [ChatGPT-4o models](https://platform.openai.com/docs/models/gpt-4o)
 * Support for JSON mode on Gemini 1.5 Pro, Gemini 1.5 Flash, and Claude
-  * Try here:  [LLM JSON Output](https://gooey.ai/compare-large-language-models/lesson-plan-json-mode-bfmfw2xqksd7/)
+  * Try here: [LLM JSON Output](https://gooey.ai/compare-large-language-models/lesson-plan-json-mode-bfmfw2xqksd7/)
 
 ## 28-Aug-2024
 
@@ -1480,10 +1589,10 @@ _Workspaces \[beta]:_&#x20;
 
 * [Allow auto-recharge for users without a paid subscription](https://github.com/GooeyAI/gooey-server/commit/bb334bc7314577c6fb13d0c0d6a12e15343ac39a)
 * Allow saving payment method after a top-up for easier payments in the future
-* Updated meta descriptions for: https://gooey.ai/llm and https://gooey.ai/copilot&#x20;
+* Updated meta descriptions for: https://gooey.ai/llm and https://gooey.ai/copilot
 * [Rate limits page](https://docs.gooey.ai/api-reference/rate-limits)
 
-#### Fixed&#x20;
+#### Fixed
 
 * [Regression on top-up payments with PayPal](https://github.com/GooeyAI/gooey-server/commit/200d559250b43cebbd02f8c19e9438b64306923f)
 
@@ -1503,7 +1612,7 @@ _Workspaces \[beta]:_&#x20;
 * **Speech Recognition and Translation**: We have upgraded Seamless M4T to v2. This provides improved ASR for nearly 100 languages. Try it here: [https://gooey.ai/speech/seamless-m4t-v2-hindi-english-g8883e8675gk/](https://gooey.ai/speech/seamless-m4t-v2-hindi-english-g8883e8675gk/)
 *   **Copilot:** Enabled "Auto-play responses" in **Copilot** Web Widget Integrations. You can control whether audio/video responses should be auto-played or not. This feature is enabled by default.<br>
 
-    <figure><img src=".gitbook/assets/Auto-play (1).png" alt=""><figcaption></figcaption></figure>
+    <figure><img src="https://662560811-files.gitbook.io/~/files/v0/b/gitbook-x-prod.appspot.com/o/spaces%2F5BFP5RUm6rTLXk8wUSTf%2Fuploads%2FFj3qcNdquAD3j1s9W6mQ%2FAuto-play.png?alt=media&#x26;token=e6612a09-121c-4d51-8be2-bcdd268c23ed" alt=""><figcaption></figcaption></figure>
 
 ## 8-Aug-2024
 
