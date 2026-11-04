@@ -44,9 +44,18 @@ Node 22.12 or newer.
 URLs have no trailing slash in GitBook; Pages redirects to the slash form.
 Check redirects for any URL you want to keep exactly.
 
+## Theme
+
+`src/styles/custom.css` and `src/components/` match docs.gooey.ai: Gooey logo
+header with site nav, green accent, flat white sidebars, section crumb and
+subtitle on each page, card grid. Values were sampled from screenshots, so
+re-check them against the live CSS. Light mode only, as on the live site.
+
 ## Still to do
 
-- Replace `public/favicon.svg` (placeholder) and add a logo and brand colors.
+- Replace `public/favicon.svg` (placeholder).
+- Not copied from the live site: the "Copy" page button, "Was this helpful?", the Docs dropdown menu, per-page sidebar icons.
+- The sidebar shows an "Overview" link under groups; GitBook links the group itself.
 - Arcade walkthroughs are links, not embeds.
 - `academy/module1-introduction.md` is built but not in `SUMMARY.md`.
 - Decide on a cutover: Git Sync only reads the default branch, so this branch

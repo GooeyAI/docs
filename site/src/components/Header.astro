@@ -1,0 +1,81 @@
+---
+// Replaces Starlight's header to match docs.gooey.ai: logo, site nav, search.
+import Search from 'virtual:starlight/components/Search';
+
+const links = [
+  { label: 'Home', href: 'https://gooey.ai/' },
+  { label: 'Explore', href: 'https://gooey.ai/explore' },
+  { label: 'Docs', href: '/', chevron: true },
+  { label: 'API', href: 'https://api.gooey.ai/docs' },
+  { label: 'Blog', href: 'https://blog.gooey.ai/' },
+  { label: 'Contact', href: 'https://gooey.ai/contact' },
+];
+---
+
+<div class="gb-header">
+  <a class="gb-logo" href="https://gooey.ai/" aria-label="Gooey.AI home">
+    <img src="/gooey-logo.png" alt="Gooey.AI" />
+  </a>
+  <nav class="gb-nav" aria-label="Gooey.AI">
+    {
+      links.map((l) => (
+        <a href={l.href}>
+          {l.label}
+          {l.chevron && (
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+          )}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="gb-search"><Search /></div>
+</div>
+
+<style>
+  .gb-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    width: 100%;
+    height: 100%;
+  }
+  .gb-logo {
+    display: flex;
+    align-items: center;
+    margin-inline-end: auto;
+  }
+  .gb-logo img {
+    height: 2.25rem;
+    width: auto;
+    display: block;
+  }
+  .gb-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .gb-nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--sl-color-text);
+    text-decoration: none;
+    font-size: 1rem;
+  }
+  .gb-nav a:hover {
+    color: var(--sl-color-accent);
+  }
+  .gb-search {
+    flex: none;
+  }
+  @media (max-width: 50rem) {
+    .gb-nav {
+      display: none;
+    }
+    .gb-header {
+      gap: 1rem;
+    }
+  }
+</style>

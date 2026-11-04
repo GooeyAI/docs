@@ -1,3 +1,140 @@
+/*
+ * Theme matched to docs.gooey.ai (GitBook). Values were sampled from
+ * screenshots of the live site: re-check them against the real CSS once
+ * docs.gooey.ai is reachable from a build environment.
+ */
+
+/* ---------- tokens (light only, like the live site) ---------- */
+:root,
+:root[data-theme='light'] {
+  --sl-font: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sl-line-height: 1.75;
+
+  --gb-accent: #25c18f;
+  --gb-accent-tint: #e6f7ef;
+  --gb-toc-tint: #effbf5;
+  --gb-hairline: #dcdcdc;
+
+  --sl-color-accent: var(--gb-accent);
+  --sl-color-accent-high: var(--gb-accent);
+  --sl-color-accent-low: var(--gb-accent-tint);
+  --sl-color-text-accent: var(--gb-accent);
+
+  --sl-color-white: #171717; /* headings */
+  --sl-color-text: #171717;
+  --sl-color-gray-1: #171717;
+  --sl-color-gray-2: #6a6a6a; /* sidebar items */
+  --sl-color-gray-3: #666666; /* subtitle */
+  --sl-color-gray-4: #949494; /* muted toc */
+  --sl-color-gray-5: #dcdcdc;
+  --sl-color-gray-6: #f6f6f6;
+  --sl-color-gray-7: #fafafa;
+  --sl-color-black: #ffffff;
+  --sl-color-bg: #ffffff;
+  --sl-color-bg-nav: #ffffff;
+  --sl-color-bg-sidebar: #ffffff;
+  --sl-color-hairline: var(--gb-hairline);
+  --sl-color-hairline-light: var(--gb-hairline);
+  --sl-color-hairline-shade: var(--gb-hairline);
+
+  --sl-nav-height: 4.25rem;
+  --sl-nav-pad-x: 2.1rem;
+  --sl-sidebar-width: 19rem;
+  --sl-content-width: 50rem;
+}
+
+/* ---------- header ---------- */
+header.header {
+  border-bottom: 1px solid var(--gb-hairline);
+}
+site-search button[data-open-modal] {
+  width: 15.5rem;
+  height: 2.6rem;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--gb-hairline);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #6a6a6a;
+  font-size: 1rem;
+}
+site-search kbd {
+  border-radius: 0.4rem;
+}
+
+/* ---------- sidebars: flat, no divider lines ---------- */
+.sidebar-pane,
+.right-sidebar {
+  border-inline: 0 !important;
+}
+.sidebar-content a {
+  border-radius: 0.6rem;
+  font-size: 1rem;
+}
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover {
+  background: var(--gb-accent-tint);
+  color: var(--gb-accent);
+  font-weight: 500;
+}
+/* items: regular weight, grey */
+.sidebar-content .large {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--sl-color-gray-2);
+}
+/* only the section headings are small, uppercase, bold */
+.sidebar-content ul.top-level > li > details > summary .large {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #181818;
+}
+.sidebar-content ul.top-level > li > details > summary .caret {
+  display: none;
+}
+/* no guide line beside nested items */
+.sidebar-content :is(ul, li, details) {
+  border-inline-start: 0 !important;
+}
+.sidebar-content ul ul {
+  margin-inline-start: 0.5rem;
+}
+
+/* no rule between the page title and the content */
+.content-panel + .content-panel {
+  border-top: 0 !important;
+}
+
+/* ---------- on this page ---------- */
+/* docs.gooey.ai starts the outline at the first heading (no "Overview") */
+starlight-toc > nav > ul > li:first-child > a,
+mobile-starlight-toc > nav > ul > li:first-child > a {
+  display: none;
+}
+.right-sidebar-panel h2 {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #181818;
+}
+.right-sidebar a[aria-current='true'] {
+  background: var(--gb-toc-tint);
+  color: var(--gb-accent);
+  font-weight: 600;
+  border-radius: 0.6rem;
+}
+
+/* ---------- content ---------- */
+.sl-markdown-content :is(h2, h3, h4) {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.sl-markdown-content a:not(.sl-link-button):not([data-gb-card]) {
+  color: var(--gb-accent);
+}
+
 /* GitBook video embeds become plain iframes; make them responsive. */
 .sl-markdown-content iframe {
   width: 100%;
@@ -12,27 +149,40 @@
 /* Card grid generated from GitBook "cards" tables. */
 .sl-markdown-content [data-gb-cards] {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1.25rem;
   margin: 1.5rem 0;
 }
 .sl-markdown-content [data-gb-card] {
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  padding: 0 0 0.9rem;
-  border: 1px solid var(--sl-color-gray-5);
+  padding: 0 0 1.1rem;
+  border: 1px solid #eeeeee;
   border-radius: 0.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
   overflow: hidden;
-  color: var(--sl-color-text);
+  background: #fff;
+  color: #171717;
   text-decoration: none;
 }
-.sl-markdown-content a[data-gb-card]:hover { border-color: var(--sl-color-accent); }
-.sl-markdown-content [data-gb-card] > * { margin-inline: 1rem; }
+.sl-markdown-content a[data-gb-card]:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+.sl-markdown-content [data-gb-card] > * { margin-inline: 1.1rem; }
 .sl-markdown-content [data-gb-card] > img {
   width: 100%;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.9rem;
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
-.sl-markdown-content [data-gb-card] > span { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
+.sl-markdown-content [data-gb-card] > strong {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.sl-markdown-content [data-gb-card] > span {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #1b1b1b;
+}

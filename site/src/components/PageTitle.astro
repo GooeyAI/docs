@@ -1,0 +1,43 @@
+---
+// docs.gooey.ai style page head: green section crumb, big title, grey subtitle.
+const { entry, sidebar } = Astro.locals.starlightRoute;
+const { title, description } = entry.data;
+
+function trailTo(items, trail = []) {
+  for (const item of items) {
+    if (item.type === 'link' && item.isCurrent) return trail;
+    if (item.type === 'group') {
+      const found = trailTo(item.entries, [...trail, item]);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+const crumb = trailTo(sidebar)?.[0]?.label;
+---
+
+{crumb && <p class="gb-crumb">{crumb}</p>}
+<h1 id="_top">{title}</h1>
+{description && <p class="gb-desc">{description}</p>}
+
+<style>
+  .gb-crumb {
+    margin: 0 0 0.6rem;
+    color: var(--sl-color-accent);
+    font-size: 0.875rem;
+  }
+  h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    color: var(--sl-color-white);
+  }
+  .gb-desc {
+    margin: 1rem 0 0;
+    font-size: 1.25rem;
+    line-height: 1.6;
+    color: var(--sl-color-gray-3);
+  }
+</style>
