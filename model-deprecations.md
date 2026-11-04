@@ -10,6 +10,13 @@ This page tracks model deprecations across Large Language Models (LLM), Video, S
 
 ## Large Language Models (LLM) & Video
 
+### October 2026
+
+| Model             | Category | Redirects to                                                        |
+| ----------------- | -------- | ------------------------------------------------------------------- |
+| DeepSeek V4 Flash | 💬 LLM   | DeepSeek V4.1 Flash (accounts/fireworks/models/deepseek-v4p1-flash) |
+| DeepSeek V4       | 💬 LLM   | DeepSeek V4.1 Flash (accounts/fireworks/models/deepseek-v4p1-flash) |
+
 ### September 2026
 
 | Model                              | Category | Redirects to                                                                       |
