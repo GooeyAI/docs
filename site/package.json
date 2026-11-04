@@ -1,0 +1,18 @@
+{
+  "name": "gooey-docs-site",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "convert": "node scripts/convert.mjs",
+    "predev": "npm run convert",
+    "dev": "astro dev",
+    "prebuild": "npm run convert",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.42.8",
+    "astro": "^7.4.5"
+  }
+}

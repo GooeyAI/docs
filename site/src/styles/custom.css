@@ -1,0 +1,38 @@
+/* GitBook video embeds become plain iframes; make them responsive. */
+.sl-markdown-content iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+}
+/* GitBook figures always carry an (often empty) caption. */
+.sl-markdown-content figure { margin: 1rem 0; }
+.sl-markdown-content figcaption:empty { display: none; }
+
+/* Card grid generated from GitBook "cards" tables. */
+.sl-markdown-content [data-gb-cards] {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+.sl-markdown-content [data-gb-card] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0 0 0.9rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  color: var(--sl-color-text);
+  text-decoration: none;
+}
+.sl-markdown-content a[data-gb-card]:hover { border-color: var(--sl-color-accent); }
+.sl-markdown-content [data-gb-card] > * { margin-inline: 1rem; }
+.sl-markdown-content [data-gb-card] > img {
+  width: 100%;
+  margin: 0 0 0.5rem;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.sl-markdown-content [data-gb-card] > span { color: var(--sl-color-gray-2); font-size: var(--sl-text-sm); }
