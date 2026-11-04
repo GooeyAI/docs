@@ -14,7 +14,7 @@ This page tracks model deprecations across Large Language Models (LLM), Video, S
 
 | Model                              | Category | Redirects to                                                                       |
 | ---------------------------------- | -------- | ---------------------------------------------------------------------------------- |
-| GPT-5.1 • OpenAI                   | 💬 LLM   | GPT-5.5 (Thinking) (gpt-5.5-2026-04-23)                                            |
+| GPT-5.1 • OpenAI                   | 💬 LLM   | GPT Astra Latest (gpt-6-astra)                                                     |
 | Kling v2.6 Pro Image To Video      | 🎥 Video | Kling V3 Turbo Image To Video Pro (fal-ai/kling-video/v3/turbo/pro/image-to-video) |
 | Kling V2.6 Pro Text To Video       | 🎥 Video | Kling V3 Turbo Text To Video (fal-ai/kling-video/v3/turbo/standard/text-to-video)  |
 | Wan v2.6 Image To Video            | 🎥 Video | Wan 3.0 Image To Video (alibaba/wan-3.0/image-to-video)                            |
@@ -25,21 +25,21 @@ This page tracks model deprecations across Large Language Models (LLM), Video, S
 | PixVerse V5 Text-to-Video          | 🎥 Video | PixVerse V6 Text-to-Video (fal-ai/pixverse/v6/text-to-video)                       |
 | Veo3 Image to Video                | 🎥 Video | Veo3.1 Image to Video (Fast) (fal-ai/veo3.1/fast/image-to-video)                   |
 | Wan V2.6 Text To Video             | 🎥 Video | Wan 3.0 Text To Video (alibaba/wan-3.0/text-to-video)                              |
-| Gemini 3 Flash                     | 💬 LLM   | Gemini 3.8 Flash (google/gemini-3.8-flash)                                         |
-| GPT-5.4                            | 💬 LLM   | No automatic replacement — please pick another supported model                     |
-| GPT 5.2 Thinking                   | 💬 LLM   | No automatic replacement — please pick another supported model                     |
+| Gemini 3 Flash                     | 💬 LLM   | Gemini Pro Latest (google/gemini-4-argon)                                          |
+| GPT-5.4                            | 💬 LLM   | GPT Astra Latest (gpt-6-astra)                                                     |
+| GPT 5.2 Thinking                   | 💬 LLM   | GPT Astra Latest (gpt-6-astra)                                                     |
 | Mistral Medium 3.1                 | 💬 LLM   | Mistral Medium 3.5 (mistral-medium-3-5)                                            |
 | Kimi K2.6                          | 💬 LLM   | Kimi K3 (accounts/fireworks/routers/kimi-k3-fast)                                  |
 | Qwen 3.7 Max                       | 💬 LLM   | Qwen3.8 Max (qwen3.8-max)                                                          |
 
 ### August 2026
 
-| Model                            | Category | Redirects to                                                   |
-| -------------------------------- | -------- | -------------------------------------------------------------- |
-| DeepSeek V4 Pro                  | 💬 LLM   | DeepSeek V4 (accounts/fireworks/models/deepseek-v4-pro-0813)   |
-| GLM 5.2                          | 💬 LLM   | GLM-5.3 (glm-5.3)                                              |
-| Qwen3-VL 235B Instruct           | 💬 LLM   | No automatic replacement — please pick another supported model |
-| Minimax Hailuo 02 Image To Video | 🎥 Video | No automatic replacement — please pick another supported model |
+| Model                            | Category | Redirects to                                                        |
+| -------------------------------- | -------- | ------------------------------------------------------------------- |
+| DeepSeek V4 Pro                  | 💬 LLM   | DeepSeek V4.1 Flash (accounts/fireworks/models/deepseek-v4p1-flash) |
+| GLM 5.2                          | 💬 LLM   | GLM-5.3 (glm-5.3)                                                   |
+| Qwen3-VL 235B Instruct           | 💬 LLM   | No automatic replacement — please pick another supported model      |
+| Minimax Hailuo 02 Image To Video | 🎥 Video | No automatic replacement — please pick another supported model      |
 
 ### July 2026
 
