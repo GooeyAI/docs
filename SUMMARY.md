@@ -109,6 +109,7 @@
   * [OpenCode Setup](api-reference/ai-coding-agents/opencode.md)
   * [Improve Your OpenCode Harness](api-reference/ai-coding-agents/opencode-harness-prompt.md)
   * [Connect TouchDesigner to OpenCode with Embody](api-reference/ai-coding-agents/touchdesigner.md)
+  * [Run ComfyUI with Gooey.AI APIs from OpenCode](api-reference/ai-coding-agents/comfyui.md)
 * [API Generator](https://gooey.ai/api/)
 * [Rate Limits](api-reference/rate-limits.md)
 * [Error Codes](api-reference/error-codes.md)
