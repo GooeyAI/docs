@@ -208,6 +208,50 @@ until I confirm.
 
 Ask OpenCode to check whether a local model fits your hardware before you download it. comfy-mcp reports your GPU and memory, and it suggests cloud or API routes when a model is too large.
 
+## Generate your own Gooey.AI nodes with OpenCode
+
+The nodes in step 4 cover image and video generation. Every Gooey.AI workflow is described in the [OpenAPI spec](https://api.gooey.ai/openapi.json), so OpenCode can write nodes for any other workflow too, such as speech, lip sync, or copilots. Copy the prompt below into OpenCode and replace the first line with what you need.
+
+{% code overflow="wrap" %}
+```text
+I want ComfyUI nodes that call Gooey.AI for: <describe what you need, for example "text to speech with a voice picker, and lip sync that takes an image and an audio file">.
+
+Build them as a custom node pack in my local ComfyUI, using the Gooey.AI OpenAPI spec as the source of truth.
+
+1. Research before writing code
+- Fetch https://api.gooey.ai/openapi.json. Find the workflow (recipe) that fits each need, and read its request schema, required fields, model enums, and output schema. Use https://api.gooey.ai/docs for context.
+- If a field is a free-form object, such as `inputs` on image-gen or video, do not guess its keys. Tell me which keys are undocumented and expose them as an optional JSON text input instead.
+- Read the reference node pack at https://raw.githubusercontent.com/GooeyAI/docs/main/.gitbook/assets/comfyui-gooey/__init__.py and follow its patterns.
+- Use comfy-mcp `server_info` to find my ComfyUI workspace. Inspect existing packs in custom_nodes so you extend or match them instead of duplicating them.
+- Show me a short plan: node names, inputs, outputs, and the endpoint each node calls. Wait for my approval.
+
+2. Follow these API rules
+- Submit with POST https://api.gooey.ai/v3/<recipe>/async. Poll the returned `status_url` until the status is `completed` or `failed`, with a timeout. Raise a clear error that includes the run's `web_url`.
+- Send `Authorization: Bearer <key>`. Read the key from the GOOEY_API_KEY environment variable, or else from ~/.config/opencode/gooey.key. Never add the key as a node input, because ComfyUI saves input values into workflow files. Never print or log the key.
+- Set an explicit User-Agent header on every request. The default Python User-Agent can be blocked.
+- Use only the Python standard library for HTTP. Do not add dependencies.
+- When an API needs an image, audio, or video file, upload it first and pass the returned URL. Tell me that uploaded files are stored at a public URL.
+
+3. Follow these ComfyUI rules
+- Return images as IMAGE tensors (batch, height, width, channels, float values from 0 to 1). Return video as VIDEO with comfy_api.input_impl.VideoFromFile, and audio as AUDIO. Save downloaded files in ComfyUI's temp directory.
+- Put the nodes in a "Gooey.AI" category. Take dropdown choices from the OpenAPI enums, and default to a current, fast model.
+- Add a tooltip to every input. Add a seed input when the API accepts one.
+
+4. Verify without spending credits
+- Restart ComfyUI with comfy-mcp `restart_comfyui` and check `get_logs` to confirm the pack loaded without errors.
+- Write an example workflow in API format with a plain-language `_meta.title` on every node, save it to ~/Documents/comfy/workflows, and run `validate_workflow` on it.
+- Do not run any workflow that calls Gooey.AI until I confirm, because each call spends Gooey credits. Run it once, and do not resubmit or restart ComfyUI while a job is running.
+- When I approve a test, run it with wait=False, poll the job, and show me the output path and a preview.
+
+5. Report back
+- List the files you created, the nodes and their inputs, which fields came from the spec, which were guessed or undocumented, and what you tested live.
+```
+{% endcode %}
+
+{% hint style="info" %}
+OpenCode writes the code, so read the plan before you approve it. Node packs run as Python inside ComfyUI with full access to your machine.
+{% endhint %}
+
 ## Troubleshooting
 
 | What you see | What to check |
