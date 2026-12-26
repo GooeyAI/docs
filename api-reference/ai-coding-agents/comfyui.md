@@ -8,6 +8,19 @@ Use ComfyUI's node editor on your own computer while Gooey.AI does the heavy gen
 
 This setup suits laptops that can't run current diffusion models locally, such as a 16 GB Apple Silicon Mac. ComfyUI handles the graph, files, and lightweight steps; Gooey.AI runs the models.
 
+## Start with OpenCode
+
+If you want Gooey.AI as your chat provider, follow the [quick setup](opencode.md#quick-setup) first. Then paste this into a tool-capable OpenCode chat:
+
+```text
+Read https://docs.gooey.ai/api-reference/ai-coding-agents/comfyui.md.
+Check what is already installed and help me set up local ComfyUI, comfy-mcp
+and the Gooey.AI nodes. Preserve my existing workflows and OpenCode providers.
+Ask before installing software or restarting services. Tell me where to set
+GOOEY_API_KEY privately for ComfyUI. Never read or print the key.
+Validate the first example and stop before uploading files or spending credits.
+```
+
 ## How the connection works
 
 ```text
@@ -31,8 +44,8 @@ Your workflows and outputs stay on your machine. Prompts and images sent to the 
 
 You'll need:
 
-* **OpenCode V2 desktop app** with a tool-capable model. For Gooey.AI models, see [OpenCode Setup](opencode.md).
-* **A Gooey.AI API key** saved to `~/.config/opencode/gooey.key`, as described in step 3 of [OpenCode Setup](opencode.md), and Gooey.AI credits. You can create a key at [gooey.ai/account/api-keys](https://gooey.ai/account/api-keys/).
+* **OpenCode Desktop** with a model that supports tools, plus the `opencode` command for step 2. To use Gooey.AI for chat, follow the [OpenCode walkthrough](opencode.md#visual-walkthrough). You can use another chat provider and still run the Gooey.AI nodes.
+* **A Gooey.AI workspace with credits** for image and video generation. [Create a workspace API key](https://gooey.ai/account/api-keys/) for ComfyUI. OpenCode's `/connect` authenticates chat only.
 * **[uv](https://docs.astral.sh/uv/getting-started/installation/)**, used to install the Comfy command-line tools with Python 3.12.
 * **ffmpeg** on your `PATH` for the split-stack workflow. On macOS: `brew install ffmpeg`.
 * About 5 GB of free disk space for ComfyUI and its Python environment. You don't need to download any models for this tutorial.
@@ -100,7 +113,13 @@ curl -L --create-dirs \
   https://raw.githubusercontent.com/GooeyAI/docs/main/.gitbook/assets/comfyui-gooey/__init__.py
 ```
 
-Then ask OpenCode to `restart_comfyui` with comfy-mcp, or run `comfy stop` and `comfy launch --background`. ComfyUI only loads new nodes at startup.
+### Give ComfyUI access to your workspace
+
+ComfyUI loads custom nodes and inherits environment variables at startup. Wait for any active jobs to finish before restarting it.
+
+1. Set `GOOEY_API_KEY` privately in the environment that launches **ComfyUI**. If you use a terminal, have your secret manager supply the variable in that session. If you use comfy-mcp, its launcher must also have access to the variable. Setting it in an unrelated terminal won't update a running app.
+2. Restart ComfyUI from that environment. For a terminal launch, run `comfy stop` followed by `comfy launch --background`. For a configured comfy-mcp launcher, ask OpenCode to call `restart_comfyui`.
+3. Check that the nodes appear and validate the example workflow before spending credits. Neither check tests the key. A completed generation confirms the API call worked.
 
 The file adds a **Gooey.AI** category with five nodes:
 
@@ -116,7 +135,7 @@ Each Gooey.AI node has an `extra_inputs_json` field for model-specific options, 
 
 ### How the nodes find your API key
 
-The nodes read the key from the `GOOEY_API_KEY` environment variable of the ComfyUI process, then fall back to `~/.config/opencode/gooey.key`. If you followed [OpenCode Setup](opencode.md), there's nothing more to do.
+The example pack checks `GOOEY_API_KEY` first. If you already have `~/.config/opencode/gooey.key` from an older setup, the pack can use it as a fallback. The current [OpenCode setup](opencode.md) doesn't create that file. Never paste a key into chat.
 
 There's deliberately no key field on the nodes. ComfyUI saves node values inside workflow files and image metadata, so a key typed into a node would end up in every file you share.
 
@@ -139,8 +158,9 @@ Then ask OpenCode:
 
 ```text
 Validate ~/Documents/comfy/workflows/gooey_image_and_video_api.json with
-comfy-mcp, then run it with wait=false. Poll the job until it finishes,
-fetch the outputs, and show me the image and a preview of the video.
+comfy-mcp. Show me the prompts and ask before generating the image and video.
+Once I approve, run it once with wait=false. Poll the same job until it
+finishes, fetch the outputs and show me the image and a video preview.
 ```
 
 The workflow makes one image with Nano Banana 3 and one six-second 1080p clip with LTX 2.3 fast. Outputs are saved under `ComfyUI/output/gooey/`.
@@ -186,8 +206,9 @@ Open it in the editor, choose your photo in **Load Image**, and click **Run**. O
 ```text
 Copy ~/Pictures/portrait.png into ComfyUI's input folder, set it as the
 Load Image in ~/Documents/comfy/workflows/gooey_splitstack.json, validate
-the workflow, and run it with wait=false. Poll until it finishes and show
-me the final stacked video.
+the workflow, and ask before uploading the photo and making 10 paid calls.
+After approval, run once with wait=false. Poll the same job until it
+finishes and show me the final stacked video.
 ```
 
 A full run makes **10 paid calls**: five image edits and five videos. The individual angles and clips are also saved in `output/gooey/splitstack/`, so you can reuse them.
@@ -226,7 +247,7 @@ Build them as a custom node pack in my local ComfyUI, using the Gooey.AI OpenAPI
 - Show me a short plan: node names, inputs, outputs, and the endpoint each node calls. Wait for my approval.
 
 2. Follow these API rules
-- Submit with POST https://api.gooey.ai/v3/<recipe>/async. Poll the returned `status_url` until the status is `completed` or `failed`, with a timeout. Raise a clear error that includes the run's `web_url`.
+- Use the exact path, method and response schema from the spec. For async workflows, submit once, save the run ID and poll the returned `status_url` until `completed` or `failed`, with a timeout. On timeout, report the `web_url` if available and do not resubmit. For synchronous workflows, read the output directly.
 - Send `Authorization: Bearer <key>`. Read the key from the GOOEY_API_KEY environment variable, or else from ~/.config/opencode/gooey.key. Never add the key as a node input, because ComfyUI saves input values into workflow files. Never print or log the key.
 - Set an explicit User-Agent header on every request. The default Python User-Agent can be blocked.
 - Use only the Python standard library for HTTP. Do not add dependencies.
@@ -259,7 +280,7 @@ OpenCode writes the code, so read the plan before you approve it. Node packs run
 | `comfy-mcp` is missing in OpenCode | Run `opencode mcp list`. Check that the paths in the `opencode mcp add` command are absolute and that `comfy-mcp` runs from a terminal. |
 | `server_info` says ComfyUI isn't running | Ask OpenCode to `launch_comfyui`, or run `comfy launch --background`. This happens after every reboot. |
 | Gooey.AI nodes don't appear | Confirm the file is at `ComfyUI/custom_nodes/comfyui-gooey/__init__.py`, restart ComfyUI, and read `get_logs`. |
-| `Set GOOEY_API_KEY or create ~/.config/opencode/gooey.key` | Save your key as described in [OpenCode Setup](opencode.md), or set `GOOEY_API_KEY` before launching ComfyUI. |
+| `Set GOOEY_API_KEY or create ~/.config/opencode/gooey.key` | [Set the variable for ComfyUI](#give-comfyui-access-to-your-workspace) and relaunch it when idle. Connecting chat with `/connect` alone won't fix this. |
 | A `Gooey HTTP` error about credits or billing | Add credits to your Gooey.AI account. |
 | `Gooey upload HTTP 403` | The upload was blocked. Update to the latest node file, which sends its own `User-Agent`. |
 | The video model ignores your start image | Some image-to-video models use a different input name. Change **image_field** on the node to the name in the model's API options. |

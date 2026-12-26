@@ -4,7 +4,9 @@ description: A copy-and-paste prompt to improve OpenCode V2 planning, safety, fr
 
 # Improve Your OpenCode Harness
 
-Use this prompt to configure a disciplined, Claude Code–style coding workflow in OpenCode V2, especially for frontend engineering. Start with [OpenCode Setup](opencode.md) if you have not connected OpenCode to Gooey.AI yet.
+Use this optional prompt to improve how OpenCode V2 plans, edits and verifies code, especially for frontend projects. If you only want to use Gooey.AI models, follow [OpenCode Setup](opencode.md) instead.
+
+To use this prompt with Gooey.AI, start with the [quick setup prompt](opencode.md#quick-setup), connect via `/connect`, select a Gooey.AI model with `/models` and confirm it replies. The harness uses your existing provider and model catalog.
 
 Copy the entire prompt below into OpenCode. It asks the agent to inspect your current setup, apply compatible improvements, and verify the result. Model choices and supported features depend on your installed version and available providers; this is not a claim of benchmarked parity with Claude Code.
 
@@ -19,7 +21,7 @@ Make the changes, rather than only recommending them. Do not install oh-my-openc
 1. Inspect and preserve my setup
 - Check my installed OpenCode version and consult current official V2 documentation at https://opencode.ai/docs/.
 - Inspect existing configuration, available models, plugins, agents, commands, skills, and MCP connections without exposing credentials.
-- Preserve existing providers, authentication, project settings, and unrelated customizations.
+- Preserve providers, authentication, project settings and unrelated customizations. Keep providers.gooey and its automatic model discovery intact. Do not replace discovery with a static model list, read credential files or ask for keys in chat.
 - Back up configuration before editing.
 - Briefly explain the intended changes. Ask only about consequential choices or blockers.
 - Do not assume features supported in V1 exist in V2, or that accepting a config field means the feature works.

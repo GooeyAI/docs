@@ -8,6 +8,19 @@ Build and edit TouchDesigner networks by describing what you want in OpenCode. [
 
 In this tutorial, you'll install Embody, connect the OpenCode V2 desktop app, verify the connection, and try a webcam spiral effect. You can then extend the project with Gooey.AI-generated text, images, or audio.
 
+## Start with OpenCode
+
+Open the folder where you'll save your TouchDesigner project in OpenCode Desktop. Paste this into a chat with a model that supports tools:
+
+```text
+Read https://docs.gooey.ai/api-reference/ai-coding-agents/touchdesigner.md.
+Guide me through saving the project, installing Embody and enabling Envoy.
+Pause for steps I need to perform in TouchDesigner. Preserve my existing
+OpenCode providers and MCP servers. Once connected, use get_td_status and
+inspect the network to verify the correct project. Report what you found
+before changing the network, using the camera or calling any paid API.
+```
+
 ## How the connection works
 
 ```text
@@ -33,7 +46,7 @@ You'll need:
 
 * **TouchDesigner 2025.33230 or later** on macOS or Windows. [Download TouchDesigner](https://derivative.ca/download).
 * **OpenCode V2 desktop app**, installed on the same computer. Download the macOS or Windows app from the [Desktop section of the OpenCode installation guide](https://opencode.ai/docs/#desktop).
-* A model connected in OpenCode that supports tool use. For Gooey.AI, see [OpenCode Setup](opencode.md).
+* A model that supports tools. To use Gooey.AI, start with a **Free** model and paste the [quick setup prompt](opencode.md#quick-setup) into OpenCode. It points the agent to [gooey.ai/opencode](https://gooey.ai/opencode). Review the change, use `/connect` to enter your key, then select a Gooey.AI model with `/models`.
 * An internet connection for the initial Embody dependency installation and any hosted AI services.
 
 You don't need an Embody account or a separate API key for the local Envoy connection. Your AI provider's usage charges still apply.
@@ -153,20 +166,25 @@ Save your TouchDesigner project as well. The `.toe` preserves the project, while
 
 ## Next: add Gooey.AI-generated content
 
-With the connection working, you can ask OpenCode to add a Gooey.AI API workflow inside TouchDesigner. For example:
+The webcam spiral works without a Gooey.AI workflow. For a live haiku overlay, [create a workspace key](https://gooey.ai/account/api-keys/) and set `GOOEY_API_KEY` privately in the environment that launches **TouchDesigner**. OpenCode's `/connect` does not supply that key. Save your work and reopen TouchDesigner from the configured environment if it was already running.
+
+Use the [project API setup instructions](prompt.md) for this feature. Each new poem uses credits, so test the overlay with sample text first:
 
 ```text
-Add a three-line haiku overlay to the webcam spiral. Generate a new poem
-every 30 seconds through Gooey.AI's LLM API, using a currently available
-model. Use spirals, reflections, and time as the theme. Send text only.
+Add a three-line haiku overlay to the webcam spiral. Check the request and
+response for POST /v2/compare-large-language-models at
+https://api.gooey.ai/openapi.json and choose an available model.
+Use spirals, reflections, and time as the theme. Send text only.
 Use an asynchronous Web Client DAT so requests don't block rendering.
 Keep the previous poem visible while waiting. Add controls for the theme,
 interval, automatic generation, and Generate Now. Load the API key from
 GOOEY_API_KEY in TouchDesigner's environment, without saving it in the
-project or exported component.
+project or exported component. Never display or log the key.
+Preview a sample poem locally. Leave automatic generation off and wait for
+my approval before a single live test. If I enable automatic generation,
+use a 30-second interval, skip ticks while a request is pending and stop
+on errors rather than retrying paid requests.
 ```
-
-See [Getting started with the Gooey.AI API](../getting-started.md) for authentication and [the API reference](https://api.gooey.ai/docs) for current endpoints and model options. TouchDesigner must have access to the key in its own process environment; configuring a provider in OpenCode alone does not supply credentials to TouchDesigner. API calls use Gooey.AI credits.
 
 ## Troubleshooting
 
