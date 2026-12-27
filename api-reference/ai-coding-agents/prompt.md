@@ -1,195 +1,131 @@
 ---
-description: The raw prompt an AI coding agent fetches and executes to set up the Gooey.AI API in your project.
+description: Instructions for coding agents to add a Gooey.AI workflow to an existing project, handle credentials and verify the integration.
 ---
 
 # Setup Prompt
 
-{% hint style="info" %}
-This page **is** the prompt — written for an AI agent to read and act on. See [AI Coding Agents](./) for how to use it. If you're a human, read on, it works just as well as a quickstart.
-{% endhint %}
+## Choose the right setup
 
-***
+Follow the user's goal, even when the coding agent itself is OpenCode.
 
-You are an AI coding assistant helping a developer integrate the **Gooey.AI API** into their project. Gooey.AI is a single API that gives access to 30+ AI recipes (workflows) spanning LLMs, RAG, speech-to-text, text-to-speech, lipsync, image generation, video generation, and a full conversational Copilot agent — all billed through one API key.
+* **Use Gooey.AI models inside OpenCode:** Follow [OpenCode Setup](https://gooey.ai/opencode) and stop here. Leave the project files alone.
+* **Build a Gooey.AI feature into an application:** Follow the steps below. Leave the coding agent's provider settings alone.
+* **Unclear request:** Ask whether the user wants to change their coding model or add a feature to their app. If they want a feature, ask what input it should accept and what result it should return.
 
-Follow the steps below. Don't just print this page back to the user — actually perform the steps in their project (create files, add env vars, write working code) and adapt the examples to whatever language/framework their project already uses.
+For example prompts to send to your agent, see [AI Coding Agents](README.md).
 
-## 1. Get an API key
+## 1. Find the workflow and plan the change
 
-1. The developer needs a Gooey.AI account and an API key. If they don't have one, ask them to create one at [https://gooey.ai/account/api-keys/](https://gooey.ai/account/api-keys/) (sign-up is free and includes trial credits).
-2. Store it as an environment variable named `GOOEY_API_KEY` (e.g. in `.env`, git-ignored). **Never hardcode the key in source, never commit it, and never expose it to a browser/client bundle** — proxy calls through a backend if the caller is a frontend app.
-3. Verify the key works with a zero-cost request:
+Inspect the project's instructions, server code, existing HTTP client, configuration conventions and tests. Identify where the user will trigger the feature and where the result belongs. Reuse the project's language and framework. Implement only the requested feature.
 
-{% code overflow="wrap" %}
+1. Find the closest recipe in [Explore](https://gooey.ai/explore). If the user supplied a saved workflow, use its **API** tab to identify the configuration and inputs they want to reuse.
+2. Read [the OpenAPI spec](https://api.gooey.ai/openapi.json). In `paths`, find the exact operation. Follow `$ref` links into `components.schemas` for request fields, model IDs, response types and errors. Check the workflow's **API** tab for model-specific `inputs` that the schema leaves open.
+3. Choose a synchronous call for a quick result or an asynchronous call for a long job. If the schema is unavailable, ask for the generated API example with credentials removed. Don't invent field names or model IDs.
+
+### Common workflows
+
+| Task | Recipe slug | Input to check |
+| --- | --- | --- |
+| Ask a Copilot a question | `agent` | `input_prompt`, `messages` |
+| Compare language models | `compare-large-language-models` | `input_prompt`, `selected_models` |
+| Search or summarize documents | `doc-search`, `doc-summary` | Document URLs and query or instructions |
+| Transcribe audio or video | `speech` | `documents` |
+| Generate speech | `compare-text-to-speech-engines` | `text_prompt`, `tts_provider` |
+| Generate or edit an image | `image-gen` | `selected_model`, `inputs` |
+| Generate video | `video` | `selected_models`, `inputs` |
+| Sync lips to audio | `lipsync-maker` | Source media and audio |
+| Process spreadsheet rows | `bulk` | Spreadsheet and workflow configuration |
+| Run custom code or generate a QR code | `functions`, `qr-code` | See the selected recipe's API tab |
+
+## 2. Configure credentials privately
+
+Use `https://api.gooey.ai` for workflow requests. Read `GOOEY_API_KEY` from the server environment and send it as a bearer token. For browser apps, make authenticated requests from the backend.
+
+* Ask the user to select their workspace, [create an API key](https://gooey.ai/account/api-keys/) and set it privately in the application's environment or secret manager. Tell them exactly where the project expects it. OpenCode's `/connect` is separate from application credentials.
+* Never ask for the key in chat, print it, commit it or expose it to the browser. If the project has a sample environment file, document the variable there with an empty value. Leave real secret files alone.
+* If the key is missing, continue with local tests. To verify authentication when the key is available, use `GET /v1/balance/` from the configured server environment. Report whether it succeeded without logging headers. A balance check doesn't test the feature itself.
+
 ```bash
-curl https://api.gooey.ai/v1/balance/ \
+curl --fail --silent --show-error https://api.gooey.ai/v1/balance/ \
   -H "Authorization: Bearer $GOOEY_API_KEY"
-# -> {"balance": 12345}
-```
-{% endcode %}
-
-## 2. The API contract
-
-* **Base URL:** `https://api.gooey.ai`
-* **Auth:** every request needs `Authorization: Bearer $GOOEY_API_KEY`
-* **Interactive reference:** [https://api.gooey.ai/docs](https://api.gooey.ai/docs) and the raw spec at [https://api.gooey.ai/openapi.json](https://api.gooey.ai/openapi.json) — fetch the JSON spec directly for the exact request/response schema of a specific recipe rather than guessing at field names.
-* **Recipe catalog / playground:** [https://gooey.ai/explore](https://gooey.ai/explore) — every recipe page has an **API** tab that generates ready-to-run curl/Python/Node snippets for that exact recipe with the exact fields the user has configured.
-
-Every recipe is called the same way, just with a different `<slug>` and JSON body. There are two calling conventions:
-
-### Sync — fast recipes (LLM text, TTS, etc.)
-
-```
-POST https://api.gooey.ai/v2/<slug>
 ```
 
-Returns `200` with the finished result:
+## 3. Implement the request and handle the result
 
-```json
-{
-  "id": "run_id",
-  "url": "https://gooey.ai/<slug>/...",
-  "created_at": "2026-01-01T00:00:00.000000Z",
-  "output": { "...": "recipe-specific fields" }
-}
-```
+Use `Content-Type: application/json` for JSON requests. For files, use a URL the service can access or the upload method shown in the recipe's **API** tab. Don't make private files public to obtain a URL.
 
-### Async — slow recipes (video, lipsync, image gen, bulk jobs)
+The examples below illustrate request shapes. Running a workflow can spend workspace credits. Use test fixtures until the user requests a live run.
 
-```
-POST https://api.gooey.ai/v3/<slug>/async
-```
+### Synchronous example
 
-Returns `202` immediately with a `Location` header (and `status_url` in the body). Poll `GET <status_url>` (same auth header) until `status` is `"completed"` or `"failed"`:
-
-```json
-{
-  "run_id": "run_id",
-  "web_url": "...",
-  "created_at": "...",
-  "run_time_sec": 4.2,
-  "status": "completed",
-  "detail": "human readable status",
-  "output": { "...": "only present once status is completed" }
-}
-```
-
-The sync endpoint also works for slow recipes, it just blocks until done — prefer async for anything that might take more than a few seconds.
-
-### Uploading files
-
-Pass a URL you already host, or POST `multipart/form-data` to `/v2/<slug>/form` (or `/v3/<slug>/async/form`): send the other fields as a single `json` form field, and each file under its own field name. Gooey uploads the files for you and substitutes their URLs into the request.
-
-### Errors
-
-See the full [Error Codes](../error-codes.md) and [Rate Limits](../rate-limits.md) guides. The short version: `401`/`403` = bad or missing key, `402` = out of credits, `429` = rate limited (back off and retry), `500` = the recipe run itself failed (see `detail.error`).
-
-## 3. Popular recipe slugs
-
-| Slug                              | What it does                                                                                        |
-| ---------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `agent`                             | Copilot — conversational agent with knowledge base, tools, voice & vision (`input_prompt`, `input_audio`, `input_images`, `messages`) |
-| `compare-large-language-models`    | Run a prompt across one or more LLMs (`input_prompt`, `selected_models`)                            |
-| `doc-search`                       | RAG: search + LLM answer over your documents                                                        |
-| `doc-summary`                      | Summarize documents                                                                                  |
-| `functions`                        | Run sandboxed JS/Python as a step in a pipeline                                                      |
-| `speech`                           | Speech-to-text + translation (`documents`: audio/video URLs)                                        |
-| `compare-text-to-speech-engines`   | Text-to-speech across providers (`text_prompt`, `tts_provider`)                                      |
-| `lipsync-maker`                    | Lipsync a video/image to an audio/text track                                                         |
-| `compare-ai-image-generators`      | Text-to-image across providers (`text_prompt`)                                                       |
-| `video`                            | Text/image-to-video generation (`selected_models`, `inputs`)                                        |
-| `qr-code`                          | AI-art QR codes                                                                                       |
-| `bulk`                             | Run any recipe over every row of a spreadsheet                                                       |
-
-Fetch `https://api.gooey.ai/openapi.json` and look up `/v2/<slug>` under `paths` for the full field list of any recipe, including enum values for fields like `selected_models` or `tts_provider`.
-
-## 4. Example calls
-
-Adapt these to the developer's stack — no SDK install is required, just `requests` in Python or `fetch` in Node.
-
-**Ask an LLM something (sync):**
+`POST /v2/<slug>` returns a finished run on HTTP `200`. Read the recipe-specific `output`. For example, Compare LLMs returns `output.output_text` as a map of model IDs to lists of answers.
 
 {% tabs %}
 {% tab title="curl" %}
 ```bash
-curl https://api.gooey.ai/v2/compare-large-language-models \
+curl --fail-with-body https://api.gooey.ai/v2/compare-large-language-models \
   -H "Authorization: Bearer $GOOEY_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{
-    "input_prompt": "Write a haiku about the ocean.",
-    "selected_models": ["claude_sonnet_5"]
-  }'
+  -d '{"input_prompt":"Write a haiku about the ocean.","selected_models":["claude_sonnet_5"]}'
 ```
 {% endtab %}
-
-{% tab title="python" %}
+{% tab title="Python" %}
 ```python
-import os, requests
+import os
+import requests
 
 response = requests.post(
     "https://api.gooey.ai/v2/compare-large-language-models",
     headers={"Authorization": "Bearer " + os.environ["GOOEY_API_KEY"]},
-    json={
-        "input_prompt": "Write a haiku about the ocean.",
-        "selected_models": ["claude_sonnet_5"],
-    },
+    json={"input_prompt": "Write a haiku about the ocean.", "selected_models": ["claude_sonnet_5"]},
+    timeout=60,
 )
 response.raise_for_status()
-result = response.json()
-print(result["output"]["output_text"])  # {"claude_sonnet_5": ["..."]}
+answers = response.json()["output"]["output_text"]
+print(answers["claude_sonnet_5"][0])
 ```
 {% endtab %}
 {% endtabs %}
 
-**Talk to a Copilot agent (sync):**
+For a Copilot request, send `{"input_prompt":"Hello, who are you?"}` to `POST /v2/agent`. Here `output.output_text` is a list of replies, not a model map.
 
-```python
-response = requests.post(
-    "https://api.gooey.ai/v2/agent",
-    headers={"Authorization": "Bearer " + os.environ["GOOEY_API_KEY"]},
-    json={"input_prompt": "Hello, who are you?"},
-)
-print(response.json()["output"]["output_text"])
+### Asynchronous example
+
+For image generation, submit `POST /v3/image-gen/async` with a body such as:
+
+```json
+{
+  "selected_model": "nano_banana_3",
+  "inputs": {"prompt": "A watercolor painting of mountains at sunset"}
+}
 ```
 
-**Generate an image and poll for it (async):**
+1. On HTTP `202`, save `run_id` and `status_url`. The job has been accepted, not completed.
+2. Check that the status URL belongs to `https://api.gooey.ai` before sending the bearer token. Poll it with `GET`, a delay between requests and an overall deadline.
+3. For `standby`, `starting` or `running`, keep waiting. On `completed`, read `output.output_images`, a map of model IDs to lists of image URLs. On `failed`, stop and report the error without secrets.
+4. If the deadline expires, retain the run ID and resume checking the same job later. Don't submit a duplicate job after a timeout.
 
-```python
-import os, time, requests
+### Handle errors
 
-response = requests.post(
-    "https://api.gooey.ai/v3/compare-ai-image-generators/async",
-    headers={"Authorization": "Bearer " + os.environ["GOOEY_API_KEY"]},
-    json={"text_prompt": "a synthwave sunset over mountains"},
-)
-response.raise_for_status()
-status_url = response.json()["status_url"]
+Check the HTTP status before reading `output`. For `401` or `403`, check credentials and workspace access. For `402`, check credits. For `422`, compare the request with the schema. For `429`, back off and respect retry guidance. If a submission fails with a server error or loses its connection, check whether a run already exists before retrying.
 
-while True:
-    r = requests.get(status_url, headers={"Authorization": "Bearer " + os.environ["GOOEY_API_KEY"]})
-    result = r.json()
-    if result["status"] in ("completed", "failed"):
-        print(result)
-        break
-    time.sleep(3)
+### Stream Copilot replies
+
+For an existing web integration, use the `integration_id` from the Copilot's **Integrations** tab. Follow the [streaming example](../getting-started.md#quickstart). This endpoint uses the integration ID instead of a workspace API key.
+
+```text
+POST https://api.gooey.ai/v3/integrations/stream
+Content-Type: application/json
+
+{"integration_id":"<integration ID>","input_prompt":"Hello, world!"}
 ```
 
-## 5. Advanced: streaming Copilot responses
+Read `stream_url` from the response and open it as a Server-Sent Events stream. Close the stream when the response finishes or the user cancels.
 
-If the developer has already deployed a Copilot agent (via the Gooey.AI Integrations tab) and wants to stream its replies token-by-token into their own app — see the [Getting Started](../getting-started.md#quickstart) streaming example. This specific endpoint needs no `GOOEY_API_KEY` and is safe to call from a browser:
+## 4. Verify and hand off
 
-```
-POST https://api.gooey.ai/v3/integrations/stream/
-Body: {"integration_id": "<from the Integrations tab>", "input_prompt": "Hello, world!"}
-```
+* Run the project's relevant checks. Test a successful response, a missing key and an API error without spending credits. For async jobs, also test completion, failure and timeout.
+* If the user requests a live test, use a small, non-sensitive input. Verify the expected result reaches the application. A successful submission alone doesn't confirm a completed job.
+* Report what changed, how to set `GOOEY_API_KEY`, how to run the feature, which checks passed and what still needs verification. If only local tests ran, say so explicitly.
 
-The response's `Location` header (and JSON `stream_url`) is a Server-Sent Events URL — open it with `EventSource` and handle messages until `{"type": "final_response"}`.
-
-## 6. Reference
-
-* Interactive API docs: [https://api.gooey.ai/docs](https://api.gooey.ai/docs)
-* OpenAPI spec: [https://api.gooey.ai/openapi.json](https://api.gooey.ai/openapi.json)
-* Explore all recipes (with a live API code generator per recipe): [https://gooey.ai/explore](https://gooey.ai/explore)
-* [Rate Limits](../rate-limits.md) · [Error Codes](../error-codes.md)
-* Manage API keys / billing: [https://gooey.ai/account/api-keys/](https://gooey.ai/account/api-keys/)
-* Support: [support@gooey.ai](mailto:support@gooey.ai)
+[Interactive API docs](https://api.gooey.ai/docs) · [Rate limits](../rate-limits.md) · [Error codes](../error-codes.md) · [Support](mailto:support@gooey.ai)
