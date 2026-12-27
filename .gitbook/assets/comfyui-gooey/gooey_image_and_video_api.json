@@ -1,0 +1,54 @@
+{
+  "1": {
+    "class_type": "GooeyTextToImage",
+    "_meta": {
+      "title": "Gooey: generate image"
+    },
+    "inputs": {
+      "prompt": "a cozy reading nook, warm light",
+      "model": "nano_banana_3",
+      "seed": 42,
+      "num_images": 1,
+      "extra_inputs_json": "{\"aspect_ratio\": \"1:1\"}"
+    }
+  },
+  "2": {
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save image"
+    },
+    "inputs": {
+      "images": [
+        "1",
+        0
+      ],
+      "filename_prefix": "gooey/image"
+    }
+  },
+  "3": {
+    "class_type": "GooeyTextToVideo",
+    "_meta": {
+      "title": "Gooey: generate video"
+    },
+    "inputs": {
+      "prompt": "slow dolly shot through a misty forest at dawn",
+      "model": "ltx-2.3-text-to-video-fast",
+      "extra_inputs_json": "{}"
+    }
+  },
+  "4": {
+    "class_type": "SaveVideo",
+    "_meta": {
+      "title": "Save video"
+    },
+    "inputs": {
+      "video": [
+        "3",
+        0
+      ],
+      "filename_prefix": "gooey/video",
+      "format": "auto",
+      "format.codec": "auto"
+    }
+  }
+}

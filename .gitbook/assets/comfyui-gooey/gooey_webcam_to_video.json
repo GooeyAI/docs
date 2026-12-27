@@ -1,0 +1,23 @@
+{
+  "1": {
+    "class_type": "WebcamCapture",
+    "_meta": {"title": "Webcam snapshot"},
+    "inputs": {"image": "webcam.png", "width": 1280, "height": 720, "capture_on_queue": true}
+  },
+  "2": {
+    "class_type": "GooeyImageToVideo",
+    "_meta": {"title": "Gooey image to video"},
+    "inputs": {
+      "image": ["1", 0],
+      "prompt": "the person smiles and waves at the camera, gentle handheld motion",
+      "model": "ltx-2.3-image-to-video-fast",
+      "image_field": "image_url",
+      "extra_inputs_json": "{}"
+    }
+  },
+  "3": {
+    "class_type": "SaveVideo",
+    "_meta": {"title": "Save video"},
+    "inputs": {"video": ["2", 0], "filename_prefix": "gooey/webcam", "format": "auto", "format.codec": "auto"}
+  }
+}

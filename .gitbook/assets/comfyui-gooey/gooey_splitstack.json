@@ -1,0 +1,357 @@
+{
+  "1": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "example.png"
+    },
+    "_meta": {
+      "title": "Input image"
+    }
+  },
+  "10": {
+    "class_type": "GooeyImageEdit",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "prompt": "Wide shot, the subject is in view",
+      "model": "nano_banana_3_edit",
+      "seed": 43,
+      "extra_inputs_json": "{}"
+    },
+    "_meta": {
+      "title": "Angle 1: Wide shot, the subject is in v"
+    }
+  },
+  "11": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "10",
+        0
+      ],
+      "filename_prefix": "gooey/splitstack/angle1"
+    },
+    "_meta": {
+      "title": "Save angle 1"
+    }
+  },
+  "12": {
+    "class_type": "GooeyImageToVideo",
+    "inputs": {
+      "image": [
+        "10",
+        0
+      ],
+      "prompt": "Static camera, the subject moves across the shot",
+      "model": "ltx-2.3-image-to-video-fast",
+      "image_field": "image_url",
+      "extra_inputs_json": "{}"
+    },
+    "_meta": {
+      "title": "Animate angle 1"
+    }
+  },
+  "13": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "12",
+        0
+      ],
+      "filename_prefix": "gooey/splitstack/clip1",
+      "format": "auto",
+      "format.codec": "auto"
+    },
+    "_meta": {
+      "title": "Save clip 1"
+    }
+  },
+  "20": {
+    "class_type": "GooeyImageEdit",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "prompt": "Extreme close up on the subjects eye",
+      "model": "nano_banana_3_edit",
+      "seed": 44,
+      "extra_inputs_json": "{}"
+    },
+    "_meta": {
+      "title": "Angle 2: Extreme close up on the subjec"
+    }
+  },
+  "21": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "20",
+        0
+      ],
+      "filename_prefix": "gooey/splitstack/angle2"
+    },
+    "_meta": {
+      "title": "Save angle 2"
+    }
+  },
+  "22": {
+    "class_type": "GooeyImageToVideo",
+    "inputs": {
+      "image": [
+        "20",
+        0
+      ],
+      "prompt": "Dolly in on the subjects eye, extreme detail",
+      "model": "ltx-2.3-image-to-video-fast",
+      "image_field": "image_url",
+      "extra_inputs_json": "{}"
+    },
+    "_meta": {
+      "title": "Animate angle 2"
+    }
+  },
+  "23": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "22",
+        0
+      ],
+      "filename_prefix": "gooey/splitstack/clip2",
+      "format": "auto",
+      "format.codec": "auto"
+    },
+    "_meta": {
+      "title": "Save clip 2"
+    }
+  },
+  "30": {
+    "class_type": "GooeyImageEdit",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "prompt": "Side profile of the subject",
+      "model": "nano_banana_3_edit",
+      "seed": 45,
+      "extra_inputs_json": "{}"
+    },
+    "_meta": {
+      "title": "Angle 3: Side profile of the subject"
+    }
+  },
+  "31": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "30",
+        0
+      ],
+      "filename_prefix": "gooey/splitstack/angle3"
+    },
+    "_meta": {
+      "title": "Save angle 3"
+    }
+  },
+  "32": {
+    "class_type": "GooeyImageToVideo",
+    "inputs": {
+      "image": [
+        "30",
+        0
+      ],
+      "prompt": "The camera pans right",
+      "model": "ltx-2.3-image-to-video-fast",
+      "image_field": "image_url",
+      "extra_inputs_json": "{}"
+    },
+    "_meta": {
+      "title": "Animate angle 3"
+    }
+  },
+  "33": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "32",
+        0
+      ],
+      "filename_prefix": "gooey/splitstack/clip3",
+      "format": "auto",
+      "format.codec": "auto"
+    },
+    "_meta": {
+      "title": "Save clip 3"
+    }
+  },
+  "40": {
+    "class_type": "GooeyImageEdit",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "prompt": "Medium shot of the subject",
+      "model": "nano_banana_3_edit",
+      "seed": 46,
+      "extra_inputs_json": "{}"
+    },
+    "_meta": {
+      "title": "Angle 4: Medium shot of the subject"
+    }
+  },
+  "41": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "40",
+        0
+      ],
+      "filename_prefix": "gooey/splitstack/angle4"
+    },
+    "_meta": {
+      "title": "Save angle 4"
+    }
+  },
+  "42": {
+    "class_type": "GooeyImageToVideo",
+    "inputs": {
+      "image": [
+        "40",
+        0
+      ],
+      "prompt": "The camera dollies out",
+      "model": "ltx-2.3-image-to-video-fast",
+      "image_field": "image_url",
+      "extra_inputs_json": "{}"
+    },
+    "_meta": {
+      "title": "Animate angle 4"
+    }
+  },
+  "43": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "42",
+        0
+      ],
+      "filename_prefix": "gooey/splitstack/clip4",
+      "format": "auto",
+      "format.codec": "auto"
+    },
+    "_meta": {
+      "title": "Save clip 4"
+    }
+  },
+  "50": {
+    "class_type": "GooeyImageEdit",
+    "inputs": {
+      "image": [
+        "1",
+        0
+      ],
+      "prompt": "Overhead aerial drone shot, looking down from a top perspective of the subject",
+      "model": "nano_banana_3_edit",
+      "seed": 47,
+      "extra_inputs_json": "{}"
+    },
+    "_meta": {
+      "title": "Angle 5: Overhead aerial drone shot, lo"
+    }
+  },
+  "51": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "images": [
+        "50",
+        0
+      ],
+      "filename_prefix": "gooey/splitstack/angle5"
+    },
+    "_meta": {
+      "title": "Save angle 5"
+    }
+  },
+  "52": {
+    "class_type": "GooeyImageToVideo",
+    "inputs": {
+      "image": [
+        "50",
+        0
+      ],
+      "prompt": "Dolly out and orbit as the subject remains static.",
+      "model": "ltx-2.3-image-to-video-fast",
+      "image_field": "image_url",
+      "extra_inputs_json": "{}"
+    },
+    "_meta": {
+      "title": "Animate angle 5"
+    }
+  },
+  "53": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "52",
+        0
+      ],
+      "filename_prefix": "gooey/splitstack/clip5",
+      "format": "auto",
+      "format.codec": "auto"
+    },
+    "_meta": {
+      "title": "Save clip 5"
+    }
+  },
+  "90": {
+    "class_type": "StackVideos",
+    "inputs": {
+      "width": 1080,
+      "row_height": 384,
+      "fps": 24,
+      "video1": [
+        "12",
+        0
+      ],
+      "video2": [
+        "22",
+        0
+      ],
+      "video3": [
+        "32",
+        0
+      ],
+      "video4": [
+        "42",
+        0
+      ],
+      "video5": [
+        "52",
+        0
+      ]
+    },
+    "_meta": {
+      "title": "Stack 5 clips (9:16)"
+    }
+  },
+  "91": {
+    "class_type": "SaveVideo",
+    "inputs": {
+      "video": [
+        "90",
+        0
+      ],
+      "filename_prefix": "gooey/splitstack/final",
+      "format": "auto",
+      "format.codec": "auto"
+    },
+    "_meta": {
+      "title": "Save final stack"
+    }
+  }
+}
