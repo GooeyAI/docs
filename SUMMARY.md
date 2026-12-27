@@ -106,6 +106,7 @@
 * [Getting started](api-reference/getting-started.md)
 * [🧑‍💻 AI Coding Agents](api-reference/ai-coding-agents/README.md)
   * [Setup Prompt](api-reference/ai-coding-agents/prompt.md)
+  * [Connect Blender to OpenCode with MCP](api-reference/ai-coding-agents/blender.md)
   * [OpenCode Setup](api-reference/ai-coding-agents/opencode.md)
 * [API Generator](https://gooey.ai/api/)
 * [Rate Limits](api-reference/rate-limits.md)
