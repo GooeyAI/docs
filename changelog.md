@@ -8,10 +8,391 @@ All notable changes to this project will be documented in this file. It keeps tr
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## 26-December-2026
+
+**Added**
+
+* [Serve Gooey's models on the Model API](https://github.com/GooeyAI/gooey-server/commit/1e27a9d32d2adb2d78c05937779e57c2c74745c1)
+
+## 25-December-2026
+
+**Fixed**
+
+* [Drop Claude thinking blocks that fail the prefix check](https://github.com/GooeyAI/gooey-server/commit/1116a31db645155282ffb6dd15fff0009adc17c8)
+
+## 24-December-2026
+
+**Added**
+
+* [Update ecocost to 0.2.18 for Claude Opus 5.6 and Sonnet 5.6](https://github.com/GooeyAI/gooey-server/commit/318090b485c1b9f4ef480d6887629aeb6429d778)
+* [Require SSO sign-in for emails on an SSO provider's domain](https://github.com/GooeyAI/gooey-server/commit/ef8907d9a5642c5c7d39486b4186ff3d3d840e1c)
+
+**Fixed**
+
+* [Let SSO sign in when the email already has another login](https://github.com/GooeyAI/gooey-server/commit/dba485df00f49a274eaf3061db9740b3d72036d4)
+
+## 23-December-2026
+
+**Added**
+
+* [Add AI model endpoints and managed secret selection to Django admin](https://github.com/GooeyAI/gooey-server/commit/798e0b21f5720cb260cc50c0d84080cdebb38a67)
+
+## 19-December-2026
+
+**Added**
+
+* [Add a disable switch for bot integrations](https://github.com/GooeyAI/gooey-server/commit/32bcae720ebf7c90d7dd040323899fc0425a930f)
+
+**Fixed**
+
+* [Only accept inputs, history and variables from stream API callers](https://github.com/GooeyAI/gooey-server/commit/cbd770b737698627d5b9ffd8823e3f1eb4fe4b9d)
+* [Refuse untidy uploaded-file urls and keep the bucket in the prefix](https://github.com/GooeyAI/gooey-server/commit/0429baef241dbd1b6e1dffc8afbc06e4251e5844)
+* [Only serve web integrations on /v3/integrations/stream](https://github.com/GooeyAI/gooey-server/commit/c2c2241460f999ad00494618e6d583ecf4499aaf)
+
+## 17-December-2026
+
+**Added**
+
+* [Chart the cost per workflow in the run cost modal](https://github.com/GooeyAI/gooey-server/commit/5c0b79e924570b333c576e1ae19f58edd4f247c3)
+* [Show eco cost in the run cost modal, like the agent's](https://github.com/GooeyAI/gooey-server/commit/0b4d679295b47f2496a408408b6d687e16363e2f)
+* [Load eco cost from one route for single and bulk runs](https://github.com/GooeyAI/gooey-server/commit/b58f7b58d0f8aa39d1765cd5cc0a9e068603f7d4)
+
+**Fixed**
+
+* [Load the run afresh after signing in from the access page](https://github.com/GooeyAI/gooey-server/commit/7c7a7e5f17a4d54470759c0d18a4aca6e98b170a)
+* [Tidy up what the access page renders](https://github.com/GooeyAI/gooey-server/commit/45c46ddb18d6ee25556b9eb7d347434fcc700934)
+* [Price Sunflower ASR at Sunbird's account rate](https://github.com/GooeyAI/gooey-server/commit/976da38504f670e8fb48c1719d63a855e91928c5)
+* [Reject unfinished Gemini transcripts, match zh/no language codes, price Nemotron at its dearest host](https://github.com/GooeyAI/gooey-server/commit/f2c61db2030139f5d4515174b2054eace9af9eed)
+
+## 16-December-2026
+
+**Added**
+
+* [Save eco costs during the run and show the mean per workflow](https://github.com/GooeyAI/gooey-server/commit/dfad43e22203d213ed482da6aa16353d23daacdb)
+
+**Fixed**
+
+* [Send input audio to OpenAI's Responses API in its own format](https://github.com/GooeyAI/gooey-server/commit/656cee0f7f5e132ac21e492046c3e59a803a5243)
+* [Stop the Bulk Eval judge once its scores are accepted](https://github.com/GooeyAI/gooey-server/commit/c73f3fe5fe63fecad2ff8ed17fa7c7cd7cae8e29)
+* [Group VideoBots costs by model label and remove the AgriLLM surcharge](https://github.com/GooeyAI/gooey-server/commit/2f627011a93fc1d02c4b38f752e2e368c13baffd)
+* [Mask custom ElevenLabs keys in run state and simplify TTS pricing](https://github.com/GooeyAI/gooey-server/commit/93f32c82dcbbc87c64cd07adcc20cd463a18f6a1)
+* [Start every login from an empty session](https://github.com/GooeyAI/gooey-server/commit/9ad9985d7b523381dc2342101ee9e8fa1a3c169d)
+* [Apply workspace history sharing rules to Gooey admins](https://github.com/GooeyAI/gooey-server/commit/21c33c4d5d92f4918b3273cc89cc69610a971e92)
+
+## 15-December-2026
+
+**Added**
+
+* [Add Gemini Transcribe 1, MAI-Transcribe 2.5, Cohere Transcribe 2, Nemotron 3.5 Transcribe and Sunflower ASR speech recognition models](https://github.com/GooeyAI/gooey-server/commit/3b73bfcfb3a3a6f28271a21b07df265c033c521f)
+* [Add Saaras v4 (Sarvam AI) and ElevenLabs Scribe v3 speech recognition models](https://github.com/GooeyAI/gooey-server/commit/bd6b7f5fbc1b2ad825d5401d3166176b5430f354)
+* [Charge for translation on the ASR page and in agents](https://github.com/GooeyAI/gooey-server/commit/428b5386c9fa8c3f3d9fa342bef48e1950779a3f)
+* [Open a fresh sign-in in the user's team workspace](https://github.com/GooeyAI/gooey-server/commit/945b25034945991676f54dc86dd2e0d043d822ed)
+* [Support WhatsApp senders without phone numbers using business-scoped IDs](https://github.com/GooeyAI/gooey-server/commit/42fa23c628123dd448e0eb5e048b310fdbe5cde5)
+
+**Fixed**
+
+* [Pause auto-recharge for 24h after a card is declined](https://github.com/GooeyAI/gooey-server/commit/178e26ac45a9eaa61a5c05f61b93946191a73000)
+* [Replace auto-recharge invoices whose payment intent was canceled](https://github.com/GooeyAI/gooey-server/commit/2a861815465525e79701c429543d227dce925cc5)
+* [Bill the same audio the ASR provider transcribes](https://github.com/GooeyAI/gooey-server/commit/30ac6580c97ab1845ee1448669348009aac6c44b)
+* [Don't charge Lipsync for TTS made with the user's own ElevenLabs key](https://github.com/GooeyAI/gooey-server/commit/5497fe5f22c2d2c4013075b649368a3a1345ef22)
+* [Price Lelapa at our plan's rate](https://github.com/GooeyAI/gooey-server/commit/48743eadb1a762378a44a0b33e1658f610574ac8)
+* [Don't charge a TTS run that used the user's own ElevenLabs key](https://github.com/GooeyAI/gooey-server/commit/0118d757e112bc3b972e3f36abf12345f7ce156c)
+* [Reuse the user's ElevenLabs key across agent replies and skip TTS charges](https://github.com/GooeyAI/gooey-server/commit/487ecd37f4912fbbf7db6f3fc7562dfb68b0dd34)
+* [Hide the TTS price Lipsync doesn't charge](https://github.com/GooeyAI/gooey-server/commit/ba1c17520c49fcc93dfafaa726f6914b385d652c)
+* [Stop "…more" overlapping the run cost note](https://github.com/GooeyAI/gooey-server/commit/de66fc516f3ef647c00ea6eb9df2d13408f01574)
+* [Price Azure voices without fetching Azure's voice list](https://github.com/GooeyAI/gooey-server/commit/6d4622e8094cb3fff9a8ab7654b3bac1fc63c173)
+* [Read the ASR audio duration while converting it to wav](https://github.com/GooeyAI/gooey-server/commit/848002d2afad1dcc1b9e3e3c7cc7be1c76eed88b)
+* [Keep analysis questions within their conversation and verify WhatsApp BSUID exports](https://github.com/GooeyAI/gooey-server/commit/faf90394975fbd1a55d157c8bad53459dcdbe8d6)
+* [Price `anthropic/<id>` models on the Model API by their bare IDs](https://github.com/GooeyAI/gooey-server/commit/bf827f1f8927a29c88c33fe62eefab8b2e127529)
+
+## 14-December-2026
+
+**Added**
+
+* [Serve Claude and Gemini on the Model API](https://github.com/GooeyAI/gooey-server/commit/b4f1dcd4ff5ca27dcd2963cd127566bc35790b16)
+
+## 12-December-2026
+
+**Fixed**
+
+* [Keep History's Tools tab private to each member](https://github.com/GooeyAI/gooey-server/commit/0300224e26a53a3eda28155bf165c5b4adfd197e)
+
+## 11-December-2026
+
+**Added**
+
+* [Tools and Analysis join History's shared tabs](https://github.com/GooeyAI/gooey-server/commit/a67f5d794f954dd100ef716623921f6529c260b3)
+
+**Fixed**
+
+* [Smaller number and label in the About tab's stat cards](https://github.com/GooeyAI/gooey-server/commit/8ee3785f4423fe5011cc0ebca9063a88ce7b5a2b)
+* [Show no author in run previews when the author's account is refused](https://github.com/GooeyAI/gooey-server/commit/964508e503b92ab281aacd1a0628413f2b2b757a)
+* [Trust SSO emails only within each provider's own domains](https://github.com/GooeyAI/gooey-server/commit/38872bbbae534e53e8d2eee26293f9bb21c9702b)
+
+## 10-December-2026
+
+**Fixed**
+
+* [Let OpenAI embeddings fall back when the Azure key is missing](https://github.com/GooeyAI/gooey-server/commit/56982fd4c831288b4533928ab97b7282141eae18)
+
+## 08-December-2026
+
+**Added**
+
+* [Add a `DISABLE_API_KEY_CREATION` setting to switch off new API keys](https://github.com/GooeyAI/gooey-server/commit/8216c7826abc06ecb8bf30759301aca146d49d84)
+* [Add robots.txt, a sitemap for static pages on gooey.ai, and accurate sitemap dates](https://github.com/GooeyAI/gooey-server/commit/589837cb6269ff03f8b3971639dd235ae4691ab8)
+
+**Fixed**
+
+* [Give the About tab's cards one inset so their rows line up](https://github.com/GooeyAI/gooey-server/commit/6b2dab33498438d2ec207ed0cf1ca91b004442c5)
+* [Never create an app user for an unverified or disabled Firebase account](https://github.com/GooeyAI/gooey-server/commit/4ad6d0b233b8077b2a89c7ee4ea1037dc549b8b7)
+* [Refuse sessions and API keys of disabled accounts](https://github.com/GooeyAI/gooey-server/commit/767dd88dd61572fd207fafe84755a080e2c4f393)
+* [Refuse sign-in with an unverified email](https://github.com/GooeyAI/gooey-server/commit/9cd0f1fe3d66176018d8faaffa191627d313b7df)
+
+**Removed**
+
+* [Deprecate the Letter Writer workflow](https://github.com/GooeyAI/gooey-server/commit/ffcd926390ca5709c816683e375c7e909d31338f)
+
+## 06-December-2026
+
+**Added**
+
+* [Add Royal College of Art to the SSO login page](https://github.com/GooeyAI/gooey-server/commit/a8f59cf927c9c5eab9064b9ea7f6a7a799fb5a24)
+
+## 04-December-2026
+
+**Added**
+
+* [History's workspace view only for Gooey admins, or on shared tabs](https://github.com/GooeyAI/gooey-server/commit/68b330ee75d4344e6ee3f299385bd3a02a6a6b3a)
+* [Load the Google tag on proxied static pages](https://github.com/GooeyAI/gooey-server/commit/c6b52de59b974bf2ffdf893fcf0ab673cefb0f62)
+
+**Fixed**
+
+* [Top-align the number and label in the About tab's stat cards](https://github.com/GooeyAI/gooey-server/commit/baecde1fff38fa60b8da31fe990415a4f7f9c2ed)
+* [Let admins view runs of disabled accounts](https://github.com/GooeyAI/gooey-server/commit/8d52e1fdd6732ca5ababddfc793e7ae0a8c619be)
+
+## 02-December-2026
+
+**Added**
+
+* [Chart a bar per workflow at its average per row](https://github.com/GooeyAI/gooey-server/commit/37092b40a2e31654af68b64c7ca9fe5215122c1e)
+* [Chart every run per workflow instead of the means](https://github.com/GooeyAI/gooey-server/commit/930812ece6e15770859d235167f3a49292417029)
+* [Compare workflows head to head on every eco metric](https://github.com/GooeyAI/gooey-server/commit/52ffe535a2fa2b97008c5e9a32e64cfb36efdd47)
+* [Show eco cost for existing bulk runs from their run URLs](https://github.com/GooeyAI/gooey-server/commit/11cf56fea59957ed99160e048f478c8cb358c79d)
+* [Show per-workflow mean eco cost with comparison charts](https://github.com/GooeyAI/gooey-server/commit/64a2516d362e3182ea192ede46581fd99a1453ba)
+* [Pin featured models to the top of the picker without hiding their maker](https://github.com/GooeyAI/gooey-server/commit/be9dd2090a4fcdc19d454bca83fc9779594d9172)
+* [Native Claude Messages API provider with prompt caching](https://github.com/GooeyAI/gooey-server/commit/59e52a9b2c582b72e82e8963697b8f92c9d8c76b)
+
+**Fixed**
+
+* [Match older bulk sub-runs by `is_api_call`](https://github.com/GooeyAI/gooey-server/commit/4ee3b626c4505637392b7a1fa9d455df87bd2823)
+* [Find past runs' sub-runs without a prefixed Run URL column](https://github.com/GooeyAI/gooey-server/commit/4ede3c5e411acce1eeb00c03d845b775272f1199)
+* [Order the picker's Featured group by each model's own priority](https://github.com/GooeyAI/gooey-server/commit/faca8487dce8d431878de8ff55252c96bd00c107)
+
+**Removed**
+
+* [Restore the model picker's plain "Other" grouping key](https://github.com/GooeyAI/gooey-server/commit/be6d839872719605cf7c52cc9dd298beef2b85f0)
+* [Revert the "Made by Featured" workaround in the model picker](https://github.com/GooeyAI/gooey-server/commit/3df2e892fa181c9f7bd1deec9bb8253517db02e1)
+
+## 01-December-2026
+
+**Added**
+
+* [Stop giving iCloud accounts free signup credits](https://github.com/GooeyAI/gooey-server/commit/36bf3cd0b77629cc90d02ca9415e086762977ad2)
+
+**Fixed**
+
+* [Remove iCloud from `VERIFIED_EMAIL_DOMAINS`](https://github.com/GooeyAI/gooey-server/commit/d3e6e583e81ef10ee5e5b9f217803812a7d08f78)
+
+## 30-November-2026
+
+**Fixed**
+
+* [State the model picker's price unit once in Details](https://github.com/GooeyAI/gooey-server/commit/ffe5d2425203bad56f416e8aed1554f466d39279)
+
+## 29-November-2026
+
+**Fixed**
+
+* [No free signup credits for phone-only sign-ins](https://github.com/GooeyAI/gooey-server/commit/e2fa40652951a6bd99928fc9cff138a695ee5d05)
+
+## 28-November-2026
+
+**Fixed**
+
+* [Stop disabled accounts' deployed bots from running](https://github.com/GooeyAI/gooey-server/commit/b197623fcaf1cba9742364d64dcb670c7c552922)
+
+## 26-November-2026
+
+**Added**
+
+* [Make zero data retention and API key creation paid-only](https://github.com/GooeyAI/gooey-server/commit/2b5989a54c859af35cfb3552d0606b3e03116538)
+
+**Fixed**
+
+* [Coerce keyword queries to str before DocSearchRequest validates them](https://github.com/GooeyAI/gooey-server/commit/bf534b1f80b303a72b4ec2364807285e3e625abd)
+* [Don't force Claude's JSON tool whenever thinking is requested](https://github.com/GooeyAI/gooey-server/commit/4731640272065e3f9e4e63f2bbe6052879ee5c35)
+* [Make Claude's JSON mode work for every Claude model](https://github.com/GooeyAI/gooey-server/commit/063cf3e4cbeb6c858d62b8f1d3cacec82fd66051)
+
+## 25-November-2026
+
+**Added**
+
+* [Prefill the /new prompt box from ?text=](https://github.com/GooeyAI/gooey-server/commit/8b52fe45113d80b22317ea3db4654e9352af2594)
+* [Show pane tab counts as a badge instead of "(4)"](https://github.com/GooeyAI/gooey-server/commit/ac155f9058791b3ee9ecc8dbf1a36c8aaabf1f57)
+
+**Fixed**
+
+* [Find keywords with any model that can force JSON](https://github.com/GooeyAI/gooey-server/commit/155a5f61af7d0c678c7c014a4ffc656c821c17e8)
+* [Label model prices as input · output](https://github.com/GooeyAI/gooey-server/commit/6b15f2ea9881c2870713321231f3943b1d0a89de)
+
+## 23-November-2026
+
+**Fixed**
+
+* [Keep markdown newlines around citation markers](https://github.com/GooeyAI/gooey-server/commit/85eeed99888dbdccb748b912f941835c8e06c0f3)
+
+## 20-November-2026
+
+**Fixed**
+
+* [Send Mansa the audio duration ffprobe reads](https://github.com/GooeyAI/gooey-server/commit/78ebfb0c684f8bdf4ae533ea60b5e6cf26f3e1d4)
+* [Bill ASR audio seconds by the duration ffprobe reads](https://github.com/GooeyAI/gooey-server/commit/d333db25759d8ee963eaff54f6d332a6a29a333f)
+* [Show a cost line under a cent in the amount column](https://github.com/GooeyAI/gooey-server/commit/05c6fadaa53a6d30d7a875fec73d89840d4d0551)
+
+## 19-November-2026
+
+**Added**
+
+* [Price ASR and TTS runs by what each model costs us](https://github.com/GooeyAI/gooey-server/commit/c1e2057be8e74e84d23004f441d961aa8829d428)
+
+**Fixed**
+
+* [Recognize Claude model IDs without Anthropic creator metadata](https://github.com/GooeyAI/gooey-server/commit/a5bc3c41a2f1714ef655ba20142d35ea831a8759)
+
+## 18-November-2026
+
+**Added**
+
+* [Let Ask Gooey collect feedback through the collect\_feedback tool](https://github.com/GooeyAI/gooey-server/commit/f0a677b3c068b86826479d8e73c236d00b3aebad)
+* [Show a model's description in the model picker](https://github.com/GooeyAI/gooey-server/commit/4b2f7575461d9da964825947d183a94078eba175)
+
+**Fixed**
+
+* [Log failed Builder message saves and drop user from memory search](https://github.com/GooeyAI/gooey-server/commit/3d30e54f59ef3fb0ff4c63ef8b8180ced5b35140)
+* [Send the daily messages export's timestamps in UTC](https://github.com/GooeyAI/gooey-server/commit/cbfa057f8a6869e562a55c6c39de7a933709810a)
+* [Even the space around the dot before the model picker's effort](https://github.com/GooeyAI/gooey-server/commit/9fb6a12ad68cc000f0d01054ab0cc2c036519a6b)
+* [Drop the stray "/M" from the model picker's price and CO2e details](https://github.com/GooeyAI/gooey-server/commit/df7d8fe6a6e933484c6f4a8c1df8539b9bdd6d6b)
+
+## 17-November-2026
+
+**Added**
+
+* [Global daily limit on free credits](https://github.com/GooeyAI/gooey-server/commit/adce73bb48f2a80684d72b03e9367b8bf6bac0ce)
+
+**Fixed**
+
+* [Don't show "Made by Featured" in the model picker](https://github.com/GooeyAI/gooey-server/commit/d329f778196f19c2354d964b0d315d7f0d8b0b10)
+* [List the model picker's makers A→Z](https://github.com/GooeyAI/gooey-server/commit/c8935f1c2fdd7efd5cb83ffe3b01c541146b3ebd)
+
+## 13-November-2026
+
+**Fixed**
+
+* [Keep a region card's focus ring inside its border](https://github.com/GooeyAI/gooey-server/commit/5749d95ff13be6319554c3393a537d04632a4441)
+* [Keep the image\_size preset dropdown in the form](https://github.com/GooeyAI/gooey-server/commit/451372a88ccd4c516320b565a0cbc71cfe5bf20c)
+* [Reset a deprecated reasoning effort to the default in the model picker](https://github.com/GooeyAI/gooey-server/commit/a6a047a2428adc2738988a453d13704475132967)
+* [Reach the model list by Tab and fix the dialog's axe failures](https://github.com/GooeyAI/gooey-server/commit/cb5dfdd11d1d050c2a1092dcc60088fca49582f5)
+* [Keep the model trigger's focus ring inside its border](https://github.com/GooeyAI/gooey-server/commit/4fca28de294c827c28d1479355d6f6e307f6a6b9)
+* [Show only the Variables icon beside the model picker on phones](https://github.com/GooeyAI/gooey-server/commit/8246e086fe5b7734fcd22064e9a6ac587cebee10)
+
+## 12-November-2026
+
+**Added**
+
+* [Show a reasoning model's thinking level beside its name in the model picker](https://github.com/GooeyAI/gooey-server/commit/70358f4e077cca743fb13a65605a568c2a7064df)
+* [Serve workspace files at `/account/files/<path>`](https://github.com/GooeyAI/gooey-server/commit/ce23d8f334bd7d2f6d7ad3a6c02453b9690160b3)
+* [Only allow Bash functions and the Bash tool for paid workspaces](https://github.com/GooeyAI/gooey-server/commit/40f4b7bce70ab35f1426ee23a74bd3a0318a56c0)
+
+**Fixed**
+
+* [List Reasoning last in the model dialog's Details](https://github.com/GooeyAI/gooey-server/commit/1c2291c0141ba2eb6f0ad5c68b751b453afd6afd)
+* [A model the picker can't estimate no longer fails the whole model list](https://github.com/GooeyAI/gooey-server/commit/188e5a80075fa9d4c8740f806eb7c183cc87f209)
+* [Keep the workflow icon when share settings change](https://github.com/GooeyAI/gooey-server/commit/0731b95c1920fbbb1e2cb6473256e314da5c8d3e)
+* [Terminate the function sandbox when reading its output fails](https://github.com/GooeyAI/gooey-server/commit/56482718783d3624466daf5677eddf572c241fa6)
+* [Only pass declared parameters to Bash function tools](https://github.com/GooeyAI/gooey-server/commit/9ed1d758dce47306d1bd597c87aa0a62928f0b62)
+
+## 10-November-2026
+
+**Fixed**
+
+* [Scroll the model dialog's region cards sideways, and shorten its region text](https://github.com/GooeyAI/gooey-server/commit/ed14af1a1026863b2cefb88df3f93e4069be1d2c)
+* [Show the model picker's CO2e per 1M output tokens only](https://github.com/GooeyAI/gooey-server/commit/25d90e05a409aa5e4c9ebdbfbe11faa6b1ae4078)
+
+## 07-November-2026
+
+**Fixed**
+
+* [Let the model dialog reset effort, and keep its highlight on a listed model](https://github.com/GooeyAI/gooey-server/commit/730e4188f09ddec3f165452ce56fb404ca9daf54)
+* [Flip select menus near the bottom, drop stray pane h-scroll](https://github.com/GooeyAI/gooey-server/commit/5440c3f98a2baa18c72fbbc0c8e7915ba02ebc39)
+* [Draw Pro-only Font Awesome icon names with Free substitutes](https://github.com/GooeyAI/gooey-server/commit/8ca4530108a90dd0e87f95b54a7379d43ffda301)
+* [Render Pro-only Font Awesome styles on Font Awesome Free](https://github.com/GooeyAI/gooey-server/commit/b7ce57a48cc311390f7383d7556c29e441274a1f)
+
+## 06-November-2026
+
+**Added**
+
+* [Let logged-out visitors prompt the Gooey Builder, running it after login](https://github.com/GooeyAI/gooey-server/commit/02186390cfee95da44d686b7bfc703e0ab4918e4)
+* [Run the v2 agent's model in a chosen region through Requesty](https://github.com/GooeyAI/gooey-server/commit/ffa822dc3121a2642cac8a7c49f879c3739c8d87)
+* [Itemise the agent's run cost, tool calls included](https://github.com/GooeyAI/gooey-server/commit/30f25a0012da2d422e1027e5ed7c3df5e2a80229)
+* [Bill workflows called as functions](https://github.com/GooeyAI/gooey-server/commit/1eb928d1c9ecfa72ab39271f5c750d3b3074e538)
+
+**Fixed**
+
+* [Keep focus in the model dialog and never let a CO2e estimate break the editor](https://github.com/GooeyAI/gooey-server/commit/accdb09e5d71fd7bccad6c223bd198ae6c124222)
+* [Escape the workspace name in the PaymentRequired message](https://github.com/GooeyAI/gooey-server/commit/a4d8cfd428e7428bc00e2933d5b2a67b5703fbbd)
+* [Name the workspace in paid-model errors and keep error cards visible](https://github.com/GooeyAI/gooey-server/commit/ecac8e688fc4cf18a4573e7a78b0df16aeebc30d)
+
+## 05-November-2026
+
+**Added**
+
+* [Show knowledge and tool counts on the How it works tabs](https://github.com/GooeyAI/gooey-server/commit/a339510f6d7fe0b3c155be4ec83bcb220787c1e4)
+
+**Fixed**
+
+* [Use the enabled Replicate Whisper version](https://github.com/GooeyAI/gooey-server/commit/97bde2c49460c269c564c66b151ba574e36b0de0)
+* [Check delete permission in the v2 menu's confirm handler](https://github.com/GooeyAI/gooey-server/commit/6301fecddf89ef9c6cfe99ccc7447cc33ddb9d55)
+* [Accept `openai/<id>` entries in `MODEL_API_ALLOWED_MODELS`](https://github.com/GooeyAI/gooey-server/commit/863ff2ba9e5b62ea6b1a6adebe36643df15e5522)
+* [Limit the Model API to paying workspaces and allowlisted models](https://github.com/GooeyAI/gooey-server/commit/2e619d3710ab43b508db191351bb9b8a0b702619)
+
+**Removed**
+
+* [Revert the Model API model allowlist, keeping the paying-workspace gate](https://github.com/GooeyAI/gooey-server/commit/3efd333be856fbc9875099be0934e8d329b4e114)
+
+## 03-November-2026
+
+**Added**
+
+* [Add Gemini Embedding 2 with image, audio, video and PDF inputs](https://github.com/GooeyAI/gooey-server/commit/67f2f09a69daf3f479ffdf89d93e853f8785039c)
+
+## 30-October-2026
+
+**Added**
+
+* [Pick the v2 agent's language model from a "Choose a model" dialog](https://github.com/GooeyAI/gooey-server/commit/747451204acfd74515777543bd915a663cd8577f)
+
+**Fixed**
+
+* [Shift+Tab no longer leaves the model dialog on phones](https://github.com/GooeyAI/gooey-server/commit/47fda12bfc4ddbdb0daf39d9fc1b5938a20d9816)
+* [Enter on a search with no matches no longer applies a hidden model](https://github.com/GooeyAI/gooey-server/commit/14cd1fa7e15c1fa034806ca9c19328672d79da2d)
+* [Keep the model dialog's detail pane readable between 768px and 948px](https://github.com/GooeyAI/gooey-server/commit/e681457b32db0abfb28246cd7ee9749e91dddf89)
+
 ## 29-October-2026
 
 **Added**
 
+* [Collect thumbs feedback on Ask Gooey answers](https://github.com/GooeyAI/gooey-server/commit/70dd80797a56be2c89b0fc5e068e38cd32a74d6c)
 * [Add Intron Sahara v2.5 text-to-speech provider](https://github.com/GooeyAI/gooey-server/commit/dcb50715196fb555ba6c30f6b4b9ce2ba16ea255)
 * [Add Mansa Transcribe (African Languages Lab) as an ASR model](https://github.com/GooeyAI/gooey-server/commit/650e2967bb49b6c6e1cafb644786056bfd7f4daa)
 
@@ -29,6 +410,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 **Fixed**
 
+* [Keep $ref sibling keywords and json editor for object fields](https://github.com/GooeyAI/gooey-server/commit/55fc08f63a12a470577e4a8e59948e8b2b3f7b64)
 * [Bump certifi to 2026.10.19 for eMudhra/emSign CA incident](https://github.com/GooeyAI/gooey-server/commit/e5562b8435438d50cbc700a8aaabf56f24ca44d8)
 
 ## 26-October-2026
@@ -51,8 +433,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## 21-October-2026
 
+**Added**
+
+* [Add Bash functions, Bash LLM tool, and workspace Files tab](https://github.com/GooeyAI/gooey-server/commit/0bc62fe349a445a1fc7283357a0caa2218a321f3)
+
 **Fixed**
 
+* [Resolve image tool schema references before wrapping](https://github.com/GooeyAI/gooey-server/commit/6b4ac13f94f1eb9a1ed01b1003c4ff028a30b3d6)
 * [Recognize Gemini model IDs without creator metadata](https://github.com/GooeyAI/gooey-server/commit/e2bc11ba9d1b04ac8c0a60750d9e7d7358388ad6)
 * [Preserve Google tool signatures for featured models](https://github.com/GooeyAI/gooey-server/commit/32755f7a96f21aefac7e5278354f3914015881c0)
 * [Preserve literal Unicode escapes in saved run JSON](https://github.com/GooeyAI/gooey-server/commit/de2315e47d770c4d238796b623e6a1631b0ee696)
